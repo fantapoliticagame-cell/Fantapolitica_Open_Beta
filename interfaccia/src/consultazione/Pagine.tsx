@@ -51,7 +51,7 @@ export function Home() {
       <div className="mb-8 max-w-3xl">
         <h1 className="font-serif text-[36px] font-black leading-[1.05] sm:text-[54px]">Il Parlamento, un punto alla volta</h1>
         <p className="mt-3 text-[17px] leading-relaxed text-muted-ink">
-          Ogni senatore fa punti con quello che fa davvero: presenze, voti, leggi, interrogazioni, interventi. Ogni punto rimanda alla pagina ufficiale del Senato.
+          Ogni senatore fa punti con quello che fa davvero: presenze, voti, leggi, interrogazioni, interventi. Ogni atto rimanda alla pagina ufficiale del Senato.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link to="/senatori" className="btn-ink">Guarda la classifica</Link>
@@ -296,7 +296,7 @@ export function Punteggi() {
         ))}
       </ul>
       <div className="mt-6 max-w-prose space-y-3 text-[15px] leading-relaxed">
-        <p><b>Da dove arrivano i dati.</b> Dal portale dei dati aperti del Senato. Ogni riga di una scheda rimanda alla pagina ufficiale dell'atto.</p>
+        <p><b>Da dove arrivano i dati.</b> Dal portale dei dati aperti del Senato. Nelle schede ogni atto rimanda alla sua pagina ufficiale; le presenze sono contate da noi sulle votazioni del giorno.</p>
         <p><b>Che cosa manca.</b> I punti dei deputati, quelli dei membri del governo e i cambi di gruppo. Il Senato pubblica le assenze ma non il motivo, quindi qui pesano tutte allo stesso modo, missioni escluse. Gli interventi di chi presiede l'Aula sono ancora contati come gli altri.</p>
       </div>
     </>
