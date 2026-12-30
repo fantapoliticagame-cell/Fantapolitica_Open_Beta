@@ -1,0 +1,25 @@
+{
+ "nota": "Elenco scritto a mano il 30/12/2026, da verificare: l'elenco ufficiale del Governo arriva dall'API della Camera, ora chiusa.",
+ "governo": {
+  "sen-32628": "Giovanbattista Fazzolari",
+  "sen-32988": "Alessandro Morelli",
+  "sen-28306": "Nello Musumeci",
+  "sen-32677": "Andrea Ostellari",
+  "sen-2444": "Adolfo Urso",
+  "sen-33038": "Paolo Zangrillo",
+  "sen-25558": "Anna Maria Bernini",
+  "sen-36388": "Guido Castelli",
+  "sen-33096": "Claudio Durigon",
+  "sen-32650": "Patrizio Giacomo La Pietra",
+  "sen-25407": "Matteo Salvini",
+  "sen-22263": "Francesco Paolo Sisto",
+  "sen-32": "Maria Elisabetta Alberti Casellati",
+  "sen-407": "Alessio Butti",
+  "sen-422": "Roberto Calderoli",
+  "sen-32603": "Luca Ciriani",
+  "sen-32699": "Isabella Rauti"
+ },
+ "presidente_senato": {
+  "sen-1275": "Ignazio La Russa"
+ }
+}

@@ -1,0 +1,2802 @@
+{
+"fonte": "Archivio web delle votazioni della Camera, votazione 767_74 del 23/12/2026; codici dall'API del Senato",
+"data": "2026-12-23",
+"senza_codice": [
+"D'AMICO LUCIANO",
+"GIORGETTI GIANCARLO",
+"LEO MAURIZIO",
+"LOCATELLI STEFANO",
+"MAZZI GIANMARCO",
+"NORDIO CARLO",
+"PICHETTO FRATIN GILBERTO",
+"ROCCELLA EUGENIA"
+],
+"deputati": [
+{
+"id": "dep-307394",
+"nome": "Davide",
+"cognome": "Aiello",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307394"
+},
+{
+"id": "dep-308421",
+"nome": "Lucia",
+"cognome": "Albano",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308421"
+},
+{
+"id": "dep-308872",
+"nome": "Enrica",
+"cognome": "Alifano",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308872"
+},
+{
+"id": "dep-308910",
+"nome": "Cristina",
+"cognome": "Almici",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308910"
+},
+{
+"id": "dep-308849",
+"nome": "Gaetano",
+"cognome": "Amato",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308849"
+},
+{
+"id": "dep-308832",
+"nome": "Alessia",
+"cognome": "Ambrosi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308832"
+},
+{
+"id": "dep-305931",
+"nome": "Vincenzo",
+"cognome": "Amendola",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/305931"
+},
+{
+"id": "dep-308825",
+"nome": "Vincenzo",
+"cognome": "Amich",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308825"
+},
+{
+"id": "dep-308884",
+"nome": "Alessandro",
+"cognome": "Amorese",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308884"
+},
+{
+"id": "dep-307686",
+"nome": "Giorgia",
+"cognome": "Andreuzza",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307686"
+},
+{
+"id": "dep-302942",
+"nome": "Antonio",
+"cognome": "Angelucci",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/302942"
+},
+{
+"id": "dep-308909",
+"nome": "Alfredo",
+"cognome": "Antoniozzi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308909"
+},
+{
+"id": "dep-308824",
+"nome": "Chiara",
+"cognome": "Appendino",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308824"
+},
+{
+"id": "dep-308906",
+"nome": "Giovanni",
+"cognome": "Arruzzolo",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308906"
+},
+{
+"id": "dep-305704",
+"nome": "Anna",
+"cognome": "Ascani",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/305704"
+},
+{
+"id": "dep-307302",
+"nome": "Stefania",
+"cognome": "Ascari",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307302"
+},
+{
+"id": "dep-308846",
+"nome": "Carmela",
+"cognome": "Auriemma",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308846"
+},
+{
+"id": "dep-307134",
+"nome": "Roberto",
+"cognome": "Bagnasco",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307134"
+},
+{
+"id": "dep-308931",
+"nome": "Ouidad",
+"cognome": "Bakkali",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308931"
+},
+{
+"id": "dep-308805",
+"nome": "Antonio",
+"cognome": "Baldelli",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308805"
+},
+{
+"id": "dep-307435",
+"nome": "Vittoria",
+"cognome": "Baldino",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307435"
+},
+{
+"id": "dep-308890",
+"nome": "Andrea",
+"cognome": "Barabotti",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/308890"
+},
+{
+"id": "dep-308902",
+"nome": "Anthony Emanuele",
+"cognome": "Barbagallo",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308902"
+},
+{
+"id": "dep-300497",
+"nome": "Paolo",
+"cognome": "Barelli",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/300497"
+},
+{
+"id": "dep-308001",
+"nome": "Valentina",
+"cognome": "Barzotti",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308001"
+},
+{
+"id": "dep-307456",
+"nome": "Alessandro",
+"cognome": "Battilocchio",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307456"
+},
+{
+"id": "dep-307752",
+"nome": "Francesco",
+"cognome": "Battistoni",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307752"
+},
+{
+"id": "dep-308830",
+"nome": "Davide",
+"cognome": "Bellomo",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308830"
+},
+{
+"id": "dep-307426",
+"nome": "Maria Teresa",
+"cognome": "Bellucci",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307426"
+},
+{
+"id": "dep-307604",
+"nome": "Stefano",
+"cognome": "Benigni",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307604"
+},
+{
+"id": "dep-308762",
+"nome": "Stefano Maria",
+"cognome": "Benvenuti Gostoli",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308762"
+},
+{
+"id": "dep-307471",
+"nome": "Alessandro Manuel",
+"cognome": "Benvenuto",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307471"
+},
+{
+"id": "dep-308913",
+"nome": "Fabrizio",
+"cognome": "Benzoni",
+"gruppo": "APERRE",
+"url": "https://www.camera.it/deputati/elenco/308913"
+},
+{
+"id": "dep-308928",
+"nome": "Davide",
+"cognome": "Bergamini",
+"gruppo": "M-FNVF",
+"url": "https://www.camera.it/deputati/elenco/308928"
+},
+{
+"id": "dep-302867",
+"nome": "Deborah",
+"cognome": "Bergamini",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/302867"
+},
+{
+"id": "dep-308815",
+"nome": "Mauro",
+"cognome": "Berruto",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308815"
+},
+{
+"id": "dep-308790",
+"nome": "Pino",
+"cognome": "Bicchielli",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/308790"
+},
+{
+"id": "dep-307298",
+"nome": "Galeazzo",
+"cognome": "Bignami",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307298"
+},
+{
+"id": "dep-307151",
+"nome": "Simone",
+"cognome": "Billi",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307151"
+},
+{
+"id": "dep-307689",
+"nome": "Ingrid",
+"cognome": "Bisa",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307689"
+},
+{
+"id": "dep-308801",
+"nome": "Gianangelo",
+"cognome": "Bof",
+"gruppo": "M-FNVF",
+"url": "https://www.camera.it/deputati/elenco/308801"
+},
+{
+"id": "dep-305757",
+"nome": "Laura",
+"cognome": "Boldrini",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/305757"
+},
+{
+"id": "dep-305549",
+"nome": "Simona",
+"cognome": "Bonafe'",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/305549"
+},
+{
+"id": "dep-302080",
+"nome": "Angelo",
+"cognome": "Bonelli",
+"gruppo": "AVS",
+"url": "https://www.camera.it/deputati/elenco/302080"
+},
+{
+"id": "dep-308244",
+"nome": "Elena",
+"cognome": "Bonetti",
+"gruppo": "APERRE",
+"url": "https://www.camera.it/deputati/elenco/308244"
+},
+{
+"id": "dep-306003",
+"nome": "Francesco",
+"cognome": "Bonifazi",
+"gruppo": "IV-CR",
+"url": "https://www.camera.it/deputati/elenco/306003"
+},
+{
+"id": "dep-307601",
+"nome": "Simona",
+"cognome": "Bordonali",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307601"
+},
+{
+"id": "dep-308857",
+"nome": "Francesco Emilio",
+"cognome": "Borrelli",
+"gruppo": "AVS",
+"url": "https://www.camera.it/deputati/elenco/308857"
+},
+{
+"id": "dep-309161",
+"nome": "Maria Paola",
+"cognome": "Boscaini",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/309161"
+},
+{
+"id": "dep-306160",
+"nome": "Maria Elena",
+"cognome": "Boschi",
+"gruppo": "IV-CR",
+"url": "https://www.camera.it/deputati/elenco/306160"
+},
+{
+"id": "dep-302754",
+"nome": "Chiara",
+"cognome": "Braga",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/302754"
+},
+{
+"id": "dep-302838",
+"nome": "Michela Vittoria",
+"cognome": "Brambilla",
+"gruppo": "NM-M-C",
+"url": "https://www.camera.it/deputati/elenco/302838"
+},
+{
+"id": "dep-307193",
+"nome": "Raffaele",
+"cognome": "Bruno",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307193"
+},
+{
+"id": "dep-307762",
+"nome": "Francesco",
+"cognome": "Bruzzone",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307762"
+},
+{
+"id": "dep-308937",
+"nome": "Alice",
+"cognome": "Buonguerrieri",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308937"
+},
+{
+"id": "dep-308933",
+"nome": "Federico",
+"cognome": "Cafiero De Raho",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308933"
+},
+{
+"id": "dep-307162",
+"nome": "Salvatore",
+"cognome": "Caiata",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307162"
+},
+{
+"id": "dep-308766",
+"nome": "Tommaso Antonino",
+"cognome": "Calderone",
+"gruppo": "M-FNVF",
+"url": "https://www.camera.it/deputati/elenco/308766"
+},
+{
+"id": "dep-308794",
+"nome": "Giangiacomo",
+"cognome": "Calovini",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308794"
+},
+{
+"id": "dep-306349",
+"nome": "Stefano",
+"cognome": "Candiani",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/306349"
+},
+{
+"id": "dep-308786",
+"nome": "Gerolamo",
+"cognome": "Cangiano",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308786"
+},
+{
+"id": "dep-308765",
+"nome": "Giovanni Luca",
+"cognome": "Cannata",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308765"
+},
+{
+"id": "dep-307416",
+"nome": "Luciano",
+"cognome": "Cantone",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307416"
+},
+{
+"id": "dep-307420",
+"nome": "Virginio",
+"cognome": "Caparvi",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307420"
+},
+{
+"id": "dep-307215",
+"nome": "Ugo",
+"cognome": "Cappellacci",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307215"
+},
+{
+"id": "dep-306352",
+"nome": "Enrico",
+"cognome": "Cappelletti",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/306352"
+},
+{
+"id": "dep-308819",
+"nome": "Gianluca",
+"cognome": "Caramanna",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308819"
+},
+{
+"id": "dep-308854",
+"nome": "Alessandro",
+"cognome": "Caramiello",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308854"
+},
+{
+"id": "dep-307161",
+"nome": "Nicola",
+"cognome": "Care'",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/307161"
+},
+{
+"id": "dep-307573",
+"nome": "Maria Cristina",
+"cognome": "Caretta",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307573"
+},
+{
+"id": "dep-301531",
+"nome": "Maria Rosaria",
+"cognome": "Carfagna",
+"gruppo": "NM-M-C",
+"url": "https://www.camera.it/deputati/elenco/301531"
+},
+{
+"id": "dep-308820",
+"nome": "Ida",
+"cognome": "Carmina",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308820"
+},
+{
+"id": "dep-308807",
+"nome": "Andrea",
+"cognome": "Caroppo",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308807"
+},
+{
+"id": "dep-308844",
+"nome": "Dario",
+"cognome": "Carotenuto",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308844"
+},
+{
+"id": "dep-308900",
+"nome": "Anastasio",
+"cognome": "Carra'",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/308900"
+},
+{
+"id": "dep-308793",
+"nome": "Maurizio",
+"cognome": "Casasco",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308793"
+},
+{
+"id": "dep-308840",
+"nome": "Antonio",
+"cognome": "Caso",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308840"
+},
+{
+"id": "dep-306158",
+"nome": "Giuseppe",
+"cognome": "Castiglione",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/306158"
+},
+{
+"id": "dep-308600",
+"nome": "Andrea",
+"cognome": "Casu",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308600"
+},
+{
+"id": "dep-307657",
+"nome": "Alessandro",
+"cognome": "Cattaneo",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307657"
+},
+{
+"id": "dep-307716",
+"nome": "Vanessa",
+"cognome": "Cattoi",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307716"
+},
+{
+"id": "dep-307285",
+"nome": "Laura",
+"cognome": "Cavandoli",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307285"
+},
+{
+"id": "dep-308785",
+"nome": "Ilaria",
+"cognome": "Cavo",
+"gruppo": "NM-M-C",
+"url": "https://www.camera.it/deputati/elenco/308785"
+},
+{
+"id": "dep-307680",
+"nome": "Fabrizio",
+"cognome": "Cecchetti",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307680"
+},
+{
+"id": "dep-309321",
+"nome": "Giulio",
+"cognome": "Centenaro",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/309321"
+},
+{
+"id": "dep-308874",
+"nome": "Marco",
+"cognome": "Cerreto",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308874"
+},
+{
+"id": "dep-301439",
+"nome": "Lorenzo",
+"cognome": "Cesa",
+"gruppo": "M-ALT",
+"url": "https://www.camera.it/deputati/elenco/301439"
+},
+{
+"id": "dep-308858",
+"nome": "Susanna",
+"cognome": "Cherchi",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308858"
+},
+{
+"id": "dep-308915",
+"nome": "Paola Maria",
+"cognome": "Chiesa",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308915"
+},
+{
+"id": "dep-307511",
+"nome": "Monica",
+"cognome": "Ciaburro",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307511"
+},
+{
+"id": "dep-308764",
+"nome": "Francesco Maria Salvatore",
+"cognome": "Ciancitto",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308764"
+},
+{
+"id": "dep-308835",
+"nome": "Paolo",
+"cognome": "Ciani",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308835"
+},
+{
+"id": "dep-35980",
+"nome": "Luciano",
+"cognome": "Ciocchetti",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/35980"
+},
+{
+"id": "dep-300319",
+"nome": "Edmondo",
+"cognome": "Cirielli",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/300319"
+},
+{
+"id": "dep-307688",
+"nome": "Dimitri",
+"cognome": "Coin",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307688"
+},
+{
+"id": "dep-308926",
+"nome": "Beatriz",
+"cognome": "Colombo",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308926"
+},
+{
+"id": "dep-308917",
+"nome": "Chiara",
+"cognome": "Colosimo",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308917"
+},
+{
+"id": "dep-307603",
+"nome": "Alessandro",
+"cognome": "Colucci",
+"gruppo": "NM-M-C",
+"url": "https://www.camera.it/deputati/elenco/307603"
+},
+{
+"id": "dep-308841",
+"nome": "Alfonso",
+"cognome": "Colucci",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308841"
+},
+{
+"id": "dep-302764",
+"nome": "Silvana Andreina",
+"cognome": "Comaroli",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/302764"
+},
+{
+"id": "dep-308826",
+"nome": "Fabrizio",
+"cognome": "Comba",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308826"
+},
+{
+"id": "dep-308833",
+"nome": "Saverio",
+"cognome": "Congedo",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308833"
+},
+{
+"id": "dep-307926",
+"nome": "Giuseppe",
+"cognome": "Conte",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307926"
+},
+{
+"id": "dep-308796",
+"nome": "Marcello",
+"cognome": "Coppo",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308796"
+},
+{
+"id": "dep-307580",
+"nome": "Piergiorgio",
+"cognome": "Cortelazzo",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307580"
+},
+{
+"id": "dep-301541",
+"nome": "Enrico",
+"cognome": "Costa",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/301541"
+},
+{
+"id": "dep-307922",
+"nome": "Sergio",
+"cognome": "Costa",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307922"
+},
+{
+"id": "dep-307639",
+"nome": "Andrea",
+"cognome": "Crippa",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307639"
+},
+{
+"id": "dep-302422",
+"nome": "Giovanni",
+"cognome": "Cuperlo",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/302422"
+},
+{
+"id": "dep-308804",
+"nome": "Augusto",
+"cognome": "Curti",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308804"
+},
+{
+"id": "dep-308875",
+"nome": "Antonio",
+"cognome": "D'Alessio",
+"gruppo": "APERRE",
+"url": "https://www.camera.it/deputati/elenco/308875"
+},
+{
+"id": "dep-307782",
+"nome": "Luciano",
+"cognome": "D'Alfonso",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/307782"
+},
+{
+"id": "dep-307312",
+"nome": "Mauro",
+"cognome": "D'Attis",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307312"
+},
+{
+"id": "dep-307388",
+"nome": "Valentina",
+"cognome": "D'Orso",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307388"
+},
+{
+"id": "dep-308829",
+"nome": "Rita",
+"cognome": "Dalla Chiesa",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308829"
+},
+{
+"id": "dep-307683",
+"nome": "Andrea",
+"cognome": "Dara",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307683"
+},
+{
+"id": "dep-307918",
+"nome": "Andrea",
+"cognome": "de Bertoldi",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307918"
+},
+{
+"id": "dep-200291",
+"nome": "Riccardo",
+"cognome": "De Corato",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/200291"
+},
+{
+"id": "dep-307561",
+"nome": "Piero",
+"cognome": "De Luca",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/307561"
+},
+{
+"id": "dep-305698",
+"nome": "Andrea",
+"cognome": "De Maria",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/305698"
+},
+{
+"id": "dep-302856",
+"nome": "Paola",
+"cognome": "De Micheli",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/302856"
+},
+{
+"id": "dep-306379",
+"nome": "Isabella",
+"cognome": "De Monte",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/306379"
+},
+{
+"id": "dep-308806",
+"nome": "Vito",
+"cognome": "De Palma",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308806"
+},
+{
+"id": "dep-307219",
+"nome": "Salvatore",
+"cognome": "Deidda",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307219"
+},
+{
+"id": "dep-306382",
+"nome": "Mauro",
+"cognome": "Del Barba",
+"gruppo": "IV-CR",
+"url": "https://www.camera.it/deputati/elenco/306382"
+},
+{
+"id": "dep-307790",
+"nome": "Gianmauro",
+"cognome": "Dell'Olio",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307790"
+},
+{
+"id": "dep-301577",
+"nome": "Benedetto",
+"cognome": "Della Vedova",
+"gruppo": "M-+E-S",
+"url": "https://www.camera.it/deputati/elenco/301577"
+},
+{
+"id": "dep-307479",
+"nome": "Andrea",
+"cognome": "Delmastro Delle Vedove",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307479"
+},
+{
+"id": "dep-308843",
+"nome": "Michela",
+"cognome": "Di Biase",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308843"
+},
+{
+"id": "dep-308784",
+"nome": "Andrea",
+"cognome": "Di Giuseppe",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308784"
+},
+{
+"id": "dep-307210",
+"nome": "Carmen",
+"cognome": "Di Lauro",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307210"
+},
+{
+"id": "dep-308888",
+"nome": "Grazia",
+"cognome": "Di Maggio",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308888"
+},
+{
+"id": "dep-308808",
+"nome": "Salvatore Marcello",
+"cognome": "Di Mattina",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/308808"
+},
+{
+"id": "dep-309320",
+"nome": "Alberto",
+"cognome": "Di Rubba",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/309320"
+},
+{
+"id": "dep-308783",
+"nome": "Christian Diego",
+"cognome": "Di Sanzo",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308783"
+},
+{
+"id": "dep-308935",
+"nome": "Daniela",
+"cognome": "Dondi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308935"
+},
+{
+"id": "dep-307348",
+"nome": "Leonardo",
+"cognome": "Donno",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307348"
+},
+{
+"id": "dep-307246",
+"nome": "Giovanni",
+"cognome": "Donzelli",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307246"
+},
+{
+"id": "dep-307634",
+"nome": "Devis",
+"cognome": "Dori",
+"gruppo": "AVS",
+"url": "https://www.camera.it/deputati/elenco/307634"
+},
+{
+"id": "dep-308893",
+"nome": "Eleonora",
+"cognome": "Evi",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308893"
+},
+{
+"id": "dep-306005",
+"nome": "Davide",
+"cognome": "Faraone",
+"gruppo": "IV-CR",
+"url": "https://www.camera.it/deputati/elenco/306005"
+},
+{
+"id": "dep-307185",
+"nome": "Marta Antonia",
+"cognome": "Fascina",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307185"
+},
+{
+"id": "dep-36500",
+"nome": "Piero",
+"cognome": "Fassino",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/36500"
+},
+{
+"id": "dep-307803",
+"nome": "Giorgio",
+"cognome": "Fede",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307803"
+},
+{
+"id": "dep-308876",
+"nome": "Tullio",
+"cognome": "Ferrante",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308876"
+},
+{
+"id": "dep-309140",
+"nome": "Antonio",
+"cognome": "Ferrara",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/309140"
+},
+{
+"id": "dep-308834",
+"nome": "Sara",
+"cognome": "Ferrari",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308834"
+},
+{
+"id": "dep-307567",
+"nome": "Wanda",
+"cognome": "Ferro",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307567"
+},
+{
+"id": "dep-308799",
+"nome": "Francesco",
+"cognome": "Filini",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308799"
+},
+{
+"id": "dep-306395",
+"nome": "Rosanna",
+"cognome": "Filippin",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/306395"
+},
+{
+"id": "dep-307459",
+"nome": "Ilaria",
+"cognome": "Fontana",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307459"
+},
+{
+"id": "dep-308916",
+"nome": "Antonella",
+"cognome": "Forattini",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308916"
+},
+{
+"id": "dep-307602",
+"nome": "Paolo",
+"cognome": "Formentini",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307602"
+},
+{
+"id": "dep-306398",
+"nome": "Federico",
+"cognome": "Fornaro",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/306398"
+},
+{
+"id": "dep-308881",
+"nome": "Emiliano",
+"cognome": "Fossi",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308881"
+},
+{
+"id": "dep-50204",
+"nome": "Tommaso",
+"cognome": "Foti",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/50204"
+},
+{
+"id": "dep-301457",
+"nome": "Paola",
+"cognome": "Frassinetti",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/301457"
+},
+{
+"id": "dep-307630",
+"nome": "Rebecca",
+"cognome": "Frassini",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307630"
+},
+{
+"id": "dep-305880",
+"nome": "Nicola",
+"cognome": "Fratoianni",
+"gruppo": "AVS",
+"url": "https://www.camera.it/deputati/elenco/305880"
+},
+{
+"id": "dep-308837",
+"nome": "Federico",
+"cognome": "Freni",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/308837"
+},
+{
+"id": "dep-308870",
+"nome": "Maria Grazia",
+"cognome": "Frijia",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308870"
+},
+{
+"id": "dep-308892",
+"nome": "Marco",
+"cognome": "Furfaro",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308892"
+},
+{
+"id": "dep-307718",
+"nome": "Domenico",
+"cognome": "Furgiuele",
+"gruppo": "M-FNVF",
+"url": "https://www.camera.it/deputati/elenco/307718"
+},
+{
+"id": "dep-309200",
+"nome": "Antonio Maria",
+"cognome": "Gabellone",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/309200"
+},
+{
+"id": "dep-305553",
+"nome": "Maria Chiara",
+"cognome": "Gadda",
+"gruppo": "IV-CR",
+"url": "https://www.camera.it/deputati/elenco/305553"
+},
+{
+"id": "dep-308767",
+"nome": "Francesco",
+"cognome": "Gallo",
+"gruppo": "M-SCN",
+"url": "https://www.camera.it/deputati/elenco/308767"
+},
+{
+"id": "dep-301558",
+"nome": "Elisabetta",
+"cognome": "Gardini",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/301558"
+},
+{
+"id": "dep-308827",
+"nome": "Giandiego",
+"cognome": "Gatta",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308827"
+},
+{
+"id": "dep-307138",
+"nome": "Vannia",
+"cognome": "Gava",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307138"
+},
+{
+"id": "dep-305580",
+"nome": "Renate",
+"cognome": "Gebhard",
+"gruppo": "M-MIN",
+"url": "https://www.camera.it/deputati/elenco/305580"
+},
+{
+"id": "dep-307332",
+"nome": "Marcello",
+"cognome": "Gemmato",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307332"
+},
+{
+"id": "dep-308620",
+"nome": "Andrea",
+"cognome": "Gentile",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308620"
+},
+{
+"id": "dep-308871",
+"nome": "Valentina",
+"cognome": "Ghio",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308871"
+},
+{
+"id": "dep-308861",
+"nome": "Francesca",
+"cognome": "Ghirra",
+"gruppo": "M-ALT",
+"url": "https://www.camera.it/deputati/elenco/308861"
+},
+{
+"id": "dep-307508",
+"nome": "Andrea",
+"cognome": "Giaccone",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307508"
+},
+{
+"id": "dep-300480",
+"nome": "Roberto",
+"cognome": "Giachetti",
+"gruppo": "IV-CR",
+"url": "https://www.camera.it/deputati/elenco/300480"
+},
+{
+"id": "dep-308770",
+"nome": "Dario",
+"cognome": "Giagoni",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/308770"
+},
+{
+"id": "dep-308880",
+"nome": "Federico",
+"cognome": "Gianassi",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308880"
+},
+{
+"id": "dep-307502",
+"nome": "Alessandro",
+"cognome": "Giglio Vigna",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307502"
+},
+{
+"id": "dep-308823",
+"nome": "Antonio",
+"cognome": "Giordano",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308823"
+},
+{
+"id": "dep-308787",
+"nome": "Carmen Letizia",
+"cognome": "Giorgianni",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308787"
+},
+{
+"id": "dep-308855",
+"nome": "Silvio",
+"cognome": "Giovine",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308855"
+},
+{
+"id": "dep-308912",
+"nome": "Gian Antonio",
+"cognome": "Girelli",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308912"
+},
+{
+"id": "dep-307370",
+"nome": "Carla",
+"cognome": "Giuliano",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307370"
+},
+{
+"id": "dep-308932",
+"nome": "Andrea",
+"cognome": "Gnassi",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308932"
+},
+{
+"id": "dep-309260",
+"nome": "Irene",
+"cognome": "Gori",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/309260"
+},
+{
+"id": "dep-302818",
+"nome": "Stefano",
+"cognome": "Graziano",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/302818"
+},
+{
+"id": "dep-306008",
+"nome": "Chiara",
+"cognome": "Gribaudo",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/306008"
+},
+{
+"id": "dep-308810",
+"nome": "Marco",
+"cognome": "Grimaldi",
+"gruppo": "AVS",
+"url": "https://www.camera.it/deputati/elenco/308810"
+},
+{
+"id": "dep-308802",
+"nome": "Valentina",
+"cognome": "Grippo",
+"gruppo": "APERRE",
+"url": "https://www.camera.it/deputati/elenco/308802"
+},
+{
+"id": "dep-308924",
+"nome": "Naike",
+"cognome": "Gruppioni",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308924"
+},
+{
+"id": "dep-307531",
+"nome": "Michele",
+"cognome": "Gubitosa",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307531"
+},
+{
+"id": "dep-305624",
+"nome": "Lorenzo",
+"cognome": "Guerini",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/305624"
+},
+{
+"id": "dep-306412",
+"nome": "Maria Cecilia",
+"cognome": "Guerra",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/306412"
+},
+{
+"id": "dep-307475",
+"nome": "Alberto Luigi",
+"cognome": "Gusmeroli",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307475"
+},
+{
+"id": "dep-308821",
+"nome": "Giovanna",
+"cognome": "Iacono",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308821"
+},
+{
+"id": "dep-308831",
+"nome": "Dario",
+"cognome": "Iaia",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308831"
+},
+{
+"id": "dep-308809",
+"nome": "Antonino",
+"cognome": "Iaria",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308809"
+},
+{
+"id": "dep-307641",
+"nome": "Igor Giancarlo",
+"cognome": "Iezzi",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307641"
+},
+{
+"id": "dep-308904",
+"nome": "Sara",
+"cognome": "Kelany",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308904"
+},
+{
+"id": "dep-307822",
+"nome": "Patty",
+"cognome": "L'Abbate",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307822"
+},
+{
+"id": "dep-308811",
+"nome": "Giandonato",
+"cognome": "La Salandra",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308811"
+},
+{
+"id": "dep-307308",
+"nome": "Marco",
+"cognome": "Lacarra",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/307308"
+},
+{
+"id": "dep-306417",
+"nome": "Bachisio Silvio",
+"cognome": "Lai",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/306417"
+},
+{
+"id": "dep-308768",
+"nome": "Gianni",
+"cognome": "Lampis",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308768"
+},
+{
+"id": "dep-308920",
+"nome": "Elisabetta Christiana",
+"cognome": "Lancellotta",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308920"
+},
+{
+"id": "dep-307173",
+"nome": "Giorgia",
+"cognome": "Latini",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307173"
+},
+{
+"id": "dep-307826",
+"nome": "Mauro Antonio Donato",
+"cognome": "Laus",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/307826"
+},
+{
+"id": "dep-307570",
+"nome": "Arianna",
+"cognome": "Lazzarini",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307570"
+},
+{
+"id": "dep-308911",
+"nome": "Simona",
+"cognome": "Loizzo",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/308911"
+},
+{
+"id": "dep-307463",
+"nome": "Francesco",
+"cognome": "Lollobrigida",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307463"
+},
+{
+"id": "dep-307829",
+"nome": "Arnaldo",
+"cognome": "Lomuti",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307829"
+},
+{
+"id": "dep-308898",
+"nome": "Eliana",
+"cognome": "Longi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308898"
+},
+{
+"id": "dep-308940",
+"nome": "Emanuele",
+"cognome": "Loperfido",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308940"
+},
+{
+"id": "dep-307356",
+"nome": "Giorgio",
+"cognome": "Lovecchio",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307356"
+},
+{
+"id": "dep-307340",
+"nome": "Ylenja",
+"cognome": "Lucaselli",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307340"
+},
+{
+"id": "dep-300447",
+"nome": "Maurizio",
+"cognome": "Lupi",
+"gruppo": "NM-M-C",
+"url": "https://www.camera.it/deputati/elenco/300447"
+},
+{
+"id": "dep-302980",
+"nome": "Elena",
+"cognome": "Maccanti",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/302980"
+},
+{
+"id": "dep-308914",
+"nome": "Carlo",
+"cognome": "Maccari",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308914"
+},
+{
+"id": "dep-302789",
+"nome": "Maria Anna",
+"cognome": "Madia",
+"gruppo": "IV-CR",
+"url": "https://www.camera.it/deputati/elenco/302789"
+},
+{
+"id": "dep-308905",
+"nome": "Novo Umberto",
+"cognome": "Maerna",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308905"
+},
+{
+"id": "dep-309300",
+"nome": "Manuela",
+"cognome": "Maffioli",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/309300"
+},
+{
+"id": "dep-307436",
+"nome": "Riccardo",
+"cognome": "Magi",
+"gruppo": "M-+E-S",
+"url": "https://www.camera.it/deputati/elenco/307436"
+},
+{
+"id": "dep-308814",
+"nome": "Luigi Giovanni",
+"cognome": "Maiorano",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308814"
+},
+{
+"id": "dep-308886",
+"nome": "Lorenzo",
+"cognome": "Malagola",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308886"
+},
+{
+"id": "dep-308938",
+"nome": "Mauro",
+"cognome": "Malaguti",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308938"
+},
+{
+"id": "dep-308934",
+"nome": "Ilenia",
+"cognome": "Malavasi",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308934"
+},
+{
+"id": "dep-307481",
+"nome": "Claudio",
+"cognome": "Mancini",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/307481"
+},
+{
+"id": "dep-308760",
+"nome": "Franco",
+"cognome": "Manes",
+"gruppo": "M-MIN",
+"url": "https://www.camera.it/deputati/elenco/308760"
+},
+{
+"id": "dep-307837",
+"nome": "Giuseppe Tommaso Vincenzo",
+"cognome": "Mangialavori",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307837"
+},
+{
+"id": "dep-308101",
+"nome": "Lucrezia Maria Benedetta",
+"cognome": "Mantovani",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308101"
+},
+{
+"id": "dep-305771",
+"nome": "Irene",
+"cognome": "Manzi",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/305771"
+},
+{
+"id": "dep-307328",
+"nome": "Luigi",
+"cognome": "Marattin",
+"gruppo": "M-ALT",
+"url": "https://www.camera.it/deputati/elenco/307328"
+},
+{
+"id": "dep-307453",
+"nome": "Riccardo Augusto",
+"cognome": "Marchetti",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307453"
+},
+{
+"id": "dep-308800",
+"nome": "Marina",
+"cognome": "Marchetto Aliprandi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308800"
+},
+{
+"id": "dep-308869",
+"nome": "Francesco",
+"cognome": "Mari",
+"gruppo": "AVS",
+"url": "https://www.camera.it/deputati/elenco/308869"
+},
+{
+"id": "dep-308901",
+"nome": "Maria Stefania",
+"cognome": "Marino",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308901"
+},
+{
+"id": "dep-307466",
+"nome": "Patrizia",
+"cognome": "Marrocco",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307466"
+},
+{
+"id": "dep-308903",
+"nome": "Andrea",
+"cognome": "Mascaretti",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308903"
+},
+{
+"id": "dep-307575",
+"nome": "Ciro",
+"cognome": "Maschio",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307575"
+},
+{
+"id": "dep-308828",
+"nome": "Mariangela",
+"cognome": "Matera",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308828"
+},
+{
+"id": "dep-308836",
+"nome": "Simonetta",
+"cognome": "Matone",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308836"
+},
+{
+"id": "dep-308941",
+"nome": "Nicole",
+"cognome": "Matteoni",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308941"
+},
+{
+"id": "dep-308939",
+"nome": "Aldo",
+"cognome": "Mattia",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308939"
+},
+{
+"id": "dep-308885",
+"nome": "Stefano Giovanni",
+"cognome": "Maullu",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308885"
+},
+{
+"id": "dep-306176",
+"nome": "Matteo",
+"cognome": "Mauri",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/306176"
+},
+{
+"id": "dep-307248",
+"nome": "Erica",
+"cognome": "Mazzetti",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307248"
+},
+{
+"id": "dep-302103",
+"nome": "Giorgia",
+"cognome": "Meloni",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/302103"
+},
+{
+"id": "dep-308936",
+"nome": "Virginio",
+"cognome": "Merola",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308936"
+},
+{
+"id": "dep-308897",
+"nome": "Manlio",
+"cognome": "Messina",
+"gruppo": "M-SCN",
+"url": "https://www.camera.it/deputati/elenco/308897"
+},
+{
+"id": "dep-308887",
+"nome": "Francesco",
+"cognome": "Michelotti",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308887"
+},
+{
+"id": "dep-308921",
+"nome": "Giovanna",
+"cognome": "Miele",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/308921"
+},
+{
+"id": "dep-308922",
+"nome": "Massimo",
+"cognome": "Milani",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308922"
+},
+{
+"id": "dep-302913",
+"nome": "Antonino",
+"cognome": "Minardo",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/302913"
+},
+{
+"id": "dep-307507",
+"nome": "Riccardo",
+"cognome": "Molinari",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307507"
+},
+{
+"id": "dep-307424",
+"nome": "Federico",
+"cognome": "Mollicone",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307424"
+},
+{
+"id": "dep-302762",
+"nome": "Nicola",
+"cognome": "Molteni",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/302762"
+},
+{
+"id": "dep-307464",
+"nome": "Augusta",
+"cognome": "Montaruli",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307464"
+},
+{
+"id": "dep-308878",
+"nome": "Elisa",
+"cognome": "Montemagni",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/308878"
+},
+{
+"id": "dep-302794",
+"nome": "Roberto",
+"cognome": "Morassut",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/302794"
+},
+{
+"id": "dep-308818",
+"nome": "Daniela",
+"cognome": "Morfino",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308818"
+},
+{
+"id": "dep-308863",
+"nome": "Maddalena",
+"cognome": "Morgante",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308863"
+},
+{
+"id": "dep-307300",
+"nome": "Jacopo",
+"cognome": "Morrone",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307300"
+},
+{
+"id": "dep-307130",
+"nome": "Giorgio",
+"cognome": "Mule'",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307130"
+},
+{
+"id": "dep-308859",
+"nome": "Francesco",
+"cognome": "Mura",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308859"
+},
+{
+"id": "dep-307454",
+"nome": "Raffaele",
+"cognome": "Nevi",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307454"
+},
+{
+"id": "dep-307851",
+"nome": "Tiziana",
+"cognome": "Nisini",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307851"
+},
+{
+"id": "dep-308781",
+"nome": "Federica",
+"cognome": "Onori",
+"gruppo": "APERRE",
+"url": "https://www.camera.it/deputati/elenco/308781"
+},
+{
+"id": "dep-305815",
+"nome": "Matteo",
+"cognome": "Orfini",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/305815"
+},
+{
+"id": "dep-307564",
+"nome": "Anna Laura",
+"cognome": "Orrico",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307564"
+},
+{
+"id": "dep-300299",
+"nome": "Andrea",
+"cognome": "Orsini",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/300299"
+},
+{
+"id": "dep-307612",
+"nome": "Marco",
+"cognome": "Osnato",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307612"
+},
+{
+"id": "dep-308918",
+"nome": "Nicola",
+"cognome": "Ottaviani",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/308918"
+},
+{
+"id": "dep-308864",
+"nome": "Marco",
+"cognome": "Padovani",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308864"
+},
+{
+"id": "dep-307857",
+"nome": "Nazario",
+"cognome": "Pagano",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307857"
+},
+{
+"id": "dep-308839",
+"nome": "Alessandro",
+"cognome": "Palombi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308839"
+},
+{
+"id": "dep-309220",
+"nome": "Alberto",
+"cognome": "Pandolfo",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/309220"
+},
+{
+"id": "dep-307376",
+"nome": "Massimiliano",
+"cognome": "Panizzut",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307376"
+},
+{
+"id": "dep-308895",
+"nome": "Giulia",
+"cognome": "Pastorella",
+"gruppo": "APERRE",
+"url": "https://www.camera.it/deputati/elenco/308895"
+},
+{
+"id": "dep-305733",
+"nome": "Luca",
+"cognome": "Pastorino",
+"gruppo": "M-+E-S",
+"url": "https://www.camera.it/deputati/elenco/305733"
+},
+{
+"id": "dep-308852",
+"nome": "Annarita",
+"cognome": "Patriarca",
+"gruppo": "M-ALT",
+"url": "https://www.camera.it/deputati/elenco/308852"
+},
+{
+"id": "dep-308221",
+"nome": "Emma",
+"cognome": "Pavanelli",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308221"
+},
+{
+"id": "dep-307496",
+"nome": "Roberto",
+"cognome": "Pella",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307496"
+},
+{
+"id": "dep-307863",
+"nome": "Marco",
+"cognome": "Pellegrini",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307863"
+},
+{
+"id": "dep-308792",
+"nome": "Andrea",
+"cognome": "Pellicini",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308792"
+},
+{
+"id": "dep-302746",
+"nome": "Vinicio Giuseppe Guido",
+"cognome": "Peluffo",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/302746"
+},
+{
+"id": "dep-308845",
+"nome": "Pasqualino",
+"cognome": "Penza",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308845"
+},
+{
+"id": "dep-307109",
+"nome": "Mario",
+"cognome": "Perantoni",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307109"
+},
+{
+"id": "dep-308812",
+"nome": "Marco",
+"cognome": "Perissa",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308812"
+},
+{
+"id": "dep-308816",
+"nome": "Elisabetta",
+"cognome": "Piccolotti",
+"gruppo": "AVS",
+"url": "https://www.camera.it/deputati/elenco/308816"
+},
+{
+"id": "dep-308791",
+"nome": "Attilio",
+"cognome": "Pierro",
+"gruppo": "M-FNVF",
+"url": "https://www.camera.it/deputati/elenco/308791"
+},
+{
+"id": "dep-308889",
+"nome": "Fabio",
+"cognome": "Pietrella",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308889"
+},
+{
+"id": "dep-308761",
+"nome": "Calogero",
+"cognome": "Pisano",
+"gruppo": "M-ALT",
+"url": "https://www.camera.it/deputati/elenco/308761"
+},
+{
+"id": "dep-307223",
+"nome": "Pietro",
+"cognome": "Pittalis",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307223"
+},
+{
+"id": "dep-308942",
+"nome": "Graziano",
+"cognome": "Pizzimenti",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/308942"
+},
+{
+"id": "dep-302968",
+"nome": "Catia",
+"cognome": "Polidori",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/302968"
+},
+{
+"id": "dep-308769",
+"nome": "Barbara",
+"cognome": "Polo",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308769"
+},
+{
+"id": "dep-302902",
+"nome": "Fabio",
+"cognome": "Porta",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/302902"
+},
+{
+"id": "dep-308822",
+"nome": "Emanuele",
+"cognome": "Pozzolo",
+"gruppo": "M-FNVF",
+"url": "https://www.camera.it/deputati/elenco/308822"
+},
+{
+"id": "dep-307430",
+"nome": "Patrizia",
+"cognome": "Prestipino",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/307430"
+},
+{
+"id": "dep-307585",
+"nome": "Erik Umberto",
+"cognome": "Pretto",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307585"
+},
+{
+"id": "dep-307452",
+"nome": "Emanuele",
+"cognome": "Prisco",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307452"
+},
+{
+"id": "dep-308243",
+"nome": "Giuseppe Luciano Calogero",
+"cognome": "Provenzano",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308243"
+},
+{
+"id": "dep-308923",
+"nome": "Paolo",
+"cognome": "Pulciani",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308923"
+},
+{
+"id": "dep-306189",
+"nome": "Lia",
+"cognome": "Quartapelle Procopio",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/306189"
+},
+{
+"id": "dep-308896",
+"nome": "Andrea",
+"cognome": "Quartini",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308896"
+},
+{
+"id": "dep-307406",
+"nome": "Angela",
+"cognome": "Raffa",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307406"
+},
+{
+"id": "dep-308795",
+"nome": "Carmine Fabio",
+"cognome": "Raimondo",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308795"
+},
+{
+"id": "dep-301436",
+"nome": "Fabio",
+"cognome": "Rampelli",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/301436"
+},
+{
+"id": "dep-301459",
+"nome": "Laura",
+"cognome": "Ravetto",
+"gruppo": "M-FNVF",
+"url": "https://www.camera.it/deputati/elenco/301459"
+},
+{
+"id": "dep-308853",
+"nome": "Marianna",
+"cognome": "Ricciardi",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/308853"
+},
+{
+"id": "dep-307250",
+"nome": "Riccardo",
+"cognome": "Ricciardi",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307250"
+},
+{
+"id": "dep-308780",
+"nome": "Toni",
+"cognome": "Ricciardi",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308780"
+},
+{
+"id": "dep-305708",
+"nome": "Matteo",
+"cognome": "Richetti",
+"gruppo": "APERRE",
+"url": "https://www.camera.it/deputati/elenco/305708"
+},
+{
+"id": "dep-304521",
+"nome": "Edoardo",
+"cognome": "Rixi",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/304521"
+},
+{
+"id": "dep-305688",
+"nome": "Walter",
+"cognome": "Rizzetto",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/305688"
+},
+{
+"id": "dep-308891",
+"nome": "Silvia",
+"cognome": "Roggiani",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308891"
+},
+{
+"id": "dep-300369",
+"nome": "Francesco Saverio",
+"cognome": "Romano",
+"gruppo": "NM-M-C",
+"url": "https://www.camera.it/deputati/elenco/300369"
+},
+{
+"id": "dep-309160",
+"nome": "Nadia",
+"cognome": "Romeo",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/309160"
+},
+{
+"id": "dep-300674",
+"nome": "Ettore",
+"cognome": "Rosato",
+"gruppo": "APERRE",
+"url": "https://www.camera.it/deputati/elenco/300674"
+},
+{
+"id": "dep-308867",
+"nome": "Fabio",
+"cognome": "Roscani",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308867"
+},
+{
+"id": "dep-309360",
+"nome": "Fabio",
+"cognome": "Roscioli",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/309360"
+},
+{
+"id": "dep-307678",
+"nome": "Cristina",
+"cognome": "Rossello",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307678"
+},
+{
+"id": "dep-307306",
+"nome": "Andrea",
+"cognome": "Rossi",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/307306"
+},
+{
+"id": "dep-308848",
+"nome": "Angelo",
+"cognome": "Rossi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308848"
+},
+{
+"id": "dep-308877",
+"nome": "Fabrizio",
+"cognome": "Rossi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308877"
+},
+{
+"id": "dep-308868",
+"nome": "Matteo",
+"cognome": "Rosso",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308868"
+},
+{
+"id": "dep-307455",
+"nome": "Mauro",
+"cognome": "Rotelli",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307455"
+},
+{
+"id": "dep-38560",
+"nome": "Gianfranco",
+"cognome": "Rotondi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/38560"
+},
+{
+"id": "dep-308788",
+"nome": "Francesco Maria",
+"cognome": "Rubano",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308788"
+},
+{
+"id": "dep-307478",
+"nome": "Daniela",
+"cognome": "Ruffino",
+"gruppo": "APERRE",
+"url": "https://www.camera.it/deputati/elenco/307478"
+},
+{
+"id": "dep-307889",
+"nome": "Massimo",
+"cognome": "Ruspandini",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307889"
+},
+{
+"id": "dep-308927",
+"nome": "Gaetana",
+"cognome": "Russo",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308927"
+},
+{
+"id": "dep-308899",
+"nome": "Paolo Emilio",
+"cognome": "Russo",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308899"
+},
+{
+"id": "dep-307659",
+"nome": "Gloria",
+"cognome": "Saccani Jotti",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307659"
+},
+{
+"id": "dep-308882",
+"nome": "Fabrizio",
+"cognome": "Sala",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308882"
+},
+{
+"id": "dep-307892",
+"nome": "Agostino",
+"cognome": "Santillo",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307892"
+},
+{
+"id": "dep-308856",
+"nome": "Marco",
+"cognome": "Sarracino",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308856"
+},
+{
+"id": "dep-307360",
+"nome": "Rossano",
+"cognome": "Sasso",
+"gruppo": "M-FNVF",
+"url": "https://www.camera.it/deputati/elenco/307360"
+},
+{
+"id": "dep-308908",
+"nome": "Luca",
+"cognome": "Sbardella",
+"gruppo": "M-SCN",
+"url": "https://www.camera.it/deputati/elenco/308908"
+},
+{
+"id": "dep-308803",
+"nome": "Rachele",
+"cognome": "Scarpa",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308803"
+},
+{
+"id": "dep-307418",
+"nome": "Filippo",
+"cognome": "Scerra",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307418"
+},
+{
+"id": "dep-308850",
+"nome": "Michele",
+"cognome": "Schiano Di Visconti",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308850"
+},
+{
+"id": "dep-308851",
+"nome": "Marta",
+"cognome": "Schifone",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308851"
+},
+{
+"id": "dep-308930",
+"nome": "Elena Ethel",
+"cognome": "Schlein",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308930"
+},
+{
+"id": "dep-305586",
+"nome": "Manfred",
+"cognome": "Schullian",
+"gruppo": "M-MIN",
+"url": "https://www.camera.it/deputati/elenco/305586"
+},
+{
+"id": "dep-302069",
+"nome": "Arturo",
+"cognome": "Scotto",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/302069"
+},
+{
+"id": "dep-308797",
+"nome": "Martina",
+"cognome": "Semenzato",
+"gruppo": "NM-M-C",
+"url": "https://www.camera.it/deputati/elenco/308797"
+},
+{
+"id": "dep-307374",
+"nome": "Debora",
+"cognome": "Serracchiani",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/307374"
+},
+{
+"id": "dep-307447",
+"nome": "Francesco",
+"cognome": "Silvestri",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307447"
+},
+{
+"id": "dep-307175",
+"nome": "Rachele",
+"cognome": "Silvestri",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307175"
+},
+{
+"id": "dep-308894",
+"nome": "Marco",
+"cognome": "Simiani",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308894"
+},
+{
+"id": "dep-307402",
+"nome": "Matilde",
+"cognome": "Siracusano",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307402"
+},
+{
+"id": "dep-307608",
+"nome": "Alessandro",
+"cognome": "Sorte",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/307608"
+},
+{
+"id": "dep-306064",
+"nome": "Giulio Cesare",
+"cognome": "Sottanelli",
+"gruppo": "APERRE",
+"url": "https://www.camera.it/deputati/elenco/306064"
+},
+{
+"id": "dep-308929",
+"nome": "Aboubakar",
+"cognome": "Soumahoro",
+"gruppo": "M-ALT",
+"url": "https://www.camera.it/deputati/elenco/308929"
+},
+{
+"id": "dep-305974",
+"nome": "Roberto",
+"cognome": "Speranza",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/305974"
+},
+{
+"id": "dep-307202",
+"nome": "Gilda",
+"cognome": "Sportiello",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307202"
+},
+{
+"id": "dep-306214",
+"nome": "Luca",
+"cognome": "Squeri",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/306214"
+},
+{
+"id": "dep-308817",
+"nome": "Claudio Michele",
+"cognome": "Stefanazzi",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/308817"
+},
+{
+"id": "dep-307902",
+"nome": "Dieter",
+"cognome": "Steger",
+"gruppo": "M-MIN",
+"url": "https://www.camera.it/deputati/elenco/307902"
+},
+{
+"id": "dep-306139",
+"nome": "Nicola",
+"cognome": "Stumpo",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/306139"
+},
+{
+"id": "dep-307903",
+"nome": "Valeria",
+"cognome": "Sudano",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307903"
+},
+{
+"id": "dep-34580",
+"nome": "Bruno",
+"cognome": "Tabacci",
+"gruppo": "M-ALT",
+"url": "https://www.camera.it/deputati/elenco/34580"
+},
+{
+"id": "dep-308838",
+"nome": "Antonio",
+"cognome": "Tajani",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308838"
+},
+{
+"id": "dep-308925",
+"nome": "Rosaria",
+"cognome": "Tassinari",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308925"
+},
+{
+"id": "dep-308879",
+"nome": "Chiara",
+"cognome": "Tenerini",
+"gruppo": "FI-PPE",
+"url": "https://www.camera.it/deputati/elenco/308879"
+},
+{
+"id": "dep-308866",
+"nome": "Guerino",
+"cognome": "Testa",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308866"
+},
+{
+"id": "dep-308782",
+"nome": "Franco",
+"cognome": "Tirelli",
+"gruppo": "NM-M-C",
+"url": "https://www.camera.it/deputati/elenco/308782"
+},
+{
+"id": "dep-307983",
+"nome": "Luca",
+"cognome": "Toccalini",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307983"
+},
+{
+"id": "dep-307234",
+"nome": "Daniela",
+"cognome": "Torto",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307234"
+},
+{
+"id": "dep-307457",
+"nome": "Paolo",
+"cognome": "Trancassini",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307457"
+},
+{
+"id": "dep-307132",
+"nome": "Roberto",
+"cognome": "Traversi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307132"
+},
+{
+"id": "dep-308907",
+"nome": "Andrea",
+"cognome": "Tremaglia",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308907"
+},
+{
+"id": "dep-39130",
+"nome": "Giulio",
+"cognome": "Tremonti",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/39130"
+},
+{
+"id": "dep-307726",
+"nome": "Riccardo",
+"cognome": "Tucci",
+"gruppo": "M5S",
+"url": "https://www.camera.it/deputati/elenco/307726"
+},
+{
+"id": "dep-308862",
+"nome": "Alessandro",
+"cognome": "Urzi'",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308862"
+},
+{
+"id": "dep-306497",
+"nome": "Stefano",
+"cognome": "Vaccari",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/306497"
+},
+{
+"id": "dep-307400",
+"nome": "Maria Carolina",
+"cognome": "Varchi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307400"
+},
+{
+"id": "dep-308789",
+"nome": "Maria Immacolata",
+"cognome": "Vietri",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308789"
+},
+{
+"id": "dep-309280",
+"nome": "Francesca",
+"cognome": "Viggiano",
+"gruppo": "PD-IDP",
+"url": "https://www.camera.it/deputati/elenco/309280"
+},
+{
+"id": "dep-307334",
+"nome": "Gianluca",
+"cognome": "Vinci",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307334"
+},
+{
+"id": "dep-308847",
+"nome": "Andrea",
+"cognome": "Volpi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308847"
+},
+{
+"id": "dep-300469",
+"nome": "Luana",
+"cognome": "Zanella",
+"gruppo": "AVS",
+"url": "https://www.camera.it/deputati/elenco/300469"
+},
+{
+"id": "dep-306521",
+"nome": "Filiberto",
+"cognome": "Zaratti",
+"gruppo": "AVS",
+"url": "https://www.camera.it/deputati/elenco/306521"
+},
+{
+"id": "dep-307143",
+"nome": "Edoardo",
+"cognome": "Ziello",
+"gruppo": "M-FNVF",
+"url": "https://www.camera.it/deputati/elenco/307143"
+},
+{
+"id": "dep-308873",
+"nome": "Gianpiero",
+"cognome": "Zinzi",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/308873"
+},
+{
+"id": "dep-307616",
+"nome": "Eugenio",
+"cognome": "Zoffili",
+"gruppo": "LEGA",
+"url": "https://www.camera.it/deputati/elenco/307616"
+},
+{
+"id": "dep-307142",
+"nome": "Riccardo",
+"cognome": "Zucconi",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/307142"
+},
+{
+"id": "dep-308813",
+"nome": "Immacolata",
+"cognome": "Zurzolo",
+"gruppo": "FDI",
+"url": "https://www.camera.it/deputati/elenco/308813"
+},
+{
+"id": "dep-damicoluciano",
+"nome": "Luciano",
+"cognome": "D'Amico",
+"gruppo": "M-ALT",
+"url": null
+},
+{
+"id": "dep-giorgettigiancarlo",
+"nome": "Giancarlo",
+"cognome": "Giorgetti",
+"gruppo": "LEGA",
+"url": null
+},
+{
+"id": "dep-leomaurizio",
+"nome": "Maurizio",
+"cognome": "Leo",
+"gruppo": "FDI",
+"url": null
+},
+{
+"id": "dep-locatellistefano",
+"nome": "Stefano",
+"cognome": "Locatelli",
+"gruppo": "LEGA",
+"url": null
+},
+{
+"id": "dep-mazzigianmarco",
+"nome": "Gianmarco",
+"cognome": "Mazzi",
+"gruppo": "FDI",
+"url": null
+},
+{
+"id": "dep-nordiocarlo",
+"nome": "Carlo",
+"cognome": "Nordio",
+"gruppo": "FDI",
+"url": null
+},
+{
+"id": "dep-pichettofratingilberto",
+"nome": "Gilberto",
+"cognome": "Pichetto Fratin",
+"gruppo": "FI-PPE",
+"url": null
+},
+{
+"id": "dep-roccellaeugenia",
+"nome": "Eugenia",
+"cognome": "Roccella",
+"gruppo": "FDI",
+"url": null
+}
+]
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "fantapolitica-open-beta",
+  "compatibility_date": "2026-12-01",
+  // Solo file statici: nessun codice sul server e nessun dato degli utenti.
+  "build": { "command": "npm --prefix interfaccia ci && npm --prefix interfaccia run build" },
+  "assets": { "directory": "interfaccia/dist", "not_found_handling": "single-page-application" }
+}

@@ -74,8 +74,8 @@ async def fetch_deputies() -> list[dict]:
 
 async def fetch_senators() -> list[dict]:
     q = f"""PREFIX ocd: <http://dati.camera.it/ocd/> PREFIX osr: <http://dati.senato.it/osr/> PREFIX foaf: <http://xmlns.com/foaf/0.1/>
-    SELECT DISTINCT ?s ?nome ?cognome ?regione ?tipo WHERE {{ ?s a osr:Senatore; foaf:firstName ?nome; foaf:lastName ?cognome; osr:mandato ?m.
-      ?m a ocd:mandatoSenato; osr:legislatura {LEG}. FILTER NOT EXISTS {{?m osr:fine ?f}} OPTIONAL{{?m osr:regioneElezione ?regione}} OPTIONAL{{?m osr:tipoMandato ?tipo}} }}"""
+    SELECT DISTINCT ?s ?nome ?cognome ?regione ?tipo ?inizio WHERE {{ ?s a osr:Senatore; foaf:firstName ?nome; foaf:lastName ?cognome; osr:mandato ?m.
+      ?m a ocd:mandatoSenato; osr:legislatura {LEG}. FILTER NOT EXISTS {{?m osr:fine ?f}} OPTIONAL{{?m osr:regioneElezione ?regione}} OPTIONAL{{?m osr:tipoMandato ?tipo}} OPTIONAL{{?m osr:inizio ?inizio}} }}"""
     qg = f"""PREFIX ocd: <http://dati.camera.it/ocd/> PREFIX osr: <http://dati.senato.it/osr/>
     SELECT DISTINCT ?s ?g ?t ?car WHERE {{ ?s ocd:aderisce ?a. OPTIONAL{{?a osr:carica ?car}} ?a osr:legislatura {LEG}; osr:gruppo ?g. FILTER NOT EXISTS {{?a osr:fine ?f}}
       ?g osr:denominazione ?dn. ?dn osr:titoloBreve ?t. FILTER NOT EXISTS {{?dn osr:fine ?df}} }}"""
@@ -89,7 +89,7 @@ async def fetch_senators() -> list[dict]:
         out.setdefault(r["s"], {
             "senato_uri": r["s"], "senato_id": sid, "first_name": r["nome"], "last_name": r["cognome"],
             "party_group": gmap.get(r["s"], {}).get("t"), "party_group_id": gmap.get(r["s"], {}).get("g"),
-            "is_group_leader": r["s"] in leaders,
+            "is_group_leader": r["s"] in leaders, "start": r.get("inizio"),
             "constituency": "Senatore a vita" if "vita" in tipo else (r.get("regione") or "").title() or None,
             "photo_url": f"https://www.senato.it/leg/{LEG}/BGT/Schede/Attsen/Foto/{int(sid):08d}.jpg" if sid.isdigit() else None,
             "official_url": f"https://www.senato.it/legislature/{LEG}/composizione/senatori/elenco-alfabetico/scheda-attivita?did={sid}",
