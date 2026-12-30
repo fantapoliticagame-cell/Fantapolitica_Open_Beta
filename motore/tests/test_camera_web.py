@@ -55,6 +55,13 @@ def test_names_get_their_code_or_nothing():
     assert senza == ["VERDI UGO", "GIALLI PIA"]  # omonimo ambiguo e nome senza codice
 
 
+def test_names_shortened_in_the_chamber():
+    ids = {"Giuseppe Luca Rossi": "1", "Elena Pia Blu": "2", "Sara Gialli": "3", "Silvia Gialli": "4", "Ugo Neri": "5"}
+    out, senza = W.abbina([{"name": n, "group": "A"} for n in ("ROSSI GIUSEPPE", "BLU ELLY", "GIALLI SUSANNA", "NERI LEA")], ids)
+    assert [p["camera_id"] for p in out] == ["1", "2"] and out[1]["nome_aula"] == "BLU ELLY"
+    assert senza == ["GIALLI SUSANNA", "NERI LEA"]
+
+
 def test_sample_is_spread_over_the_day():
     assert W.campiona(list("abcdefghij"), 2) == ["c", "h"]
     assert W.campiona(["a"], 5) == ["a"] and W.campiona(list("abc"), None) == list("abc")

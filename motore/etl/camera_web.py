@@ -82,6 +82,22 @@ def campiona(refs: list[str], massimo: int | None) -> list[str]:
     return [refs[int((i + .5) * len(refs) / massimo)] for i in range(massimo)]
 
 
+DIMINUTIVI = {"AMICH ENZO": "Vincenzo Amich"}  # nome in Aula → nome negli atti, quando nemmeno le iniziali coincidono
+
+
+def _solo_cognome(riga: str, ids: dict[str, str]) -> set[tuple[str, str]]:
+    """Per "PROVENZANO GIUSEPPE" / "Giuseppe Luciano Calogero Provenzano" e "SCHLEIN ELLY" / "Elena Ethel Schlein":
+    stesso cognome e almeno un'iniziale dei nomi in comune."""
+    out = set()
+    for nome, pid in ids.items():
+        parti = fold(nome).split()
+        for k in range(1, len(parti)):
+            cognome = " ".join(parti[k:]) + " "
+            if riga.startswith(cognome) and {x[0] for x in parti[:k]} & {x[0] for x in riga[len(cognome):].split()}:
+                out.add((pid, nome))
+    return out
+
+
 def abbina(votanti: list[dict], ids: dict[str, str]) -> tuple[list[dict], list[str]]:
     """Votanti ("DE ROSSI MARIO") + codici per nome ("Mario De Rossi") → schede anagrafiche e nomi rimasti senza codice.
     Un nome che corrisponde a più codici resta senza: meglio nessun punto che punti alla persona sbagliata."""
@@ -90,7 +106,8 @@ def abbina(votanti: list[dict], ids: dict[str, str]) -> tuple[list[dict], list[s
         per_nome.setdefault(frozenset(fold(nome).split()), set()).add((pid, nome))
     out, senza = [], []
     for v in votanti:
-        trovati = per_nome.get(frozenset(fold(v["name"]).split()), set())
+        riga = fold(DIMINUTIVI.get(v["name"], v["name"]))
+        trovati = per_nome.get(frozenset(riga.split()), set()) or _solo_cognome(riga, ids)
         if len({pid for pid, _ in trovati}) != 1:
             senza.append(v["name"])
             continue
@@ -100,6 +117,7 @@ def abbina(votanti: list[dict], ids: dict[str, str]) -> tuple[list[dict], list[s
         k = next((k for k in range(1, len(parti)) if fold(v["name"]).startswith(fold(" ".join(parti[k:])) + " ")), len(parti) - 1)
         out.append({"camera_uri": f"http://dati.camera.it/ocd/deputato.rdf/d{pid}_{LEG}", "camera_id": pid,
                     "first_name": " ".join(parti[:k]), "last_name": " ".join(parti[k:]), "party_group": v["group"], "party_group_id": None,
+                    "nome_aula": v["name"],
                     "constituency": None, "photo_url": None, "official_url": f"https://www.camera.it/deputati/elenco/{pid}"})
     return out, senza
 
@@ -183,7 +201,8 @@ async def fetch_camera_day(day: date, registry: list[dict], massimo: int | None 
 
 
 def giornata(schede: list[dict], registry: list[dict]) -> dict:
-    uri = {frozenset(fold(f"{p['first_name']} {p['last_name']}").split()): p["camera_uri"] for p in registry if p.get("camera_uri")}
+    uri = {frozenset(fold(n).split()): p["camera_uri"] for p in registry if p.get("camera_uri")
+           for n in (f"{p['first_name']} {p['last_name']}", p.get("nome_aula") or "") if n}
     trova = lambda nome: uri.get(frozenset(fold(nome).split()))  # noqa: E731
     votazioni, special = [], {}
     for s in schede:
