@@ -3,21 +3,23 @@
 Uso (da motore/):
     python -m simulazione.simula fatti.json simulazione/tabelle/prototipo.json [altra.json ...]
 
-fatti.json: lista di righe {id, nome, camera, parte, gruppo, settimana, fatti: {nome_fatto: numero}}; `parte` è
-"maggioranza", "opposizione" o "altri". Una riga per persona e settimana.
+fatti.json: lista di righe {id, nome, camera, parte, gruppo, data, fatti: {nome_fatto: numero}}; `parte` è
+"maggioranza", "opposizione" o "altri". Una riga per persona e giorno; chi non ha fatti ha almeno una riga vuota.
 
-Tabella: {"nome", "voci": [...]}. Due tipi di voce:
-  a unità  {"voce", "fatto", "punti", "tetto"?, "periodo"?, "gruppo_tetto"?, "camere"?}   punti x quantità
-  a fasce  {"voce", "quota": ["presenti", "validi"], "fasce": [[90, 6], [70, 3], [0, -4]], "camere"?}
-"punti" e "tetto" sono un numero o {"CAMERA": n, "SENATO": m}. "tetto" limita i punti del periodo ("settimana",
-predefinito, o "totale"); le voci con lo stesso "gruppo_tetto" lo condividono. Nelle fasce vale la prima soglia
-raggiunta, in percentuale; la soglia "zero" si applica a chi non ha mai partecipato.
+Tabella: {"nome", "voci": [...]}. Due tipi di voce, entrambi con "camere" facoltativo:
+  a unità  {"voce", "fatto", "punti", "tetto"?, "periodo"?, "gruppo_tetto"?}   punti x quantità
+  a fasce  {"voce", "quota": ["presenti", "validi"], "fasce": [[90, 6], [70, 3], ["zero", -8], [0, -4]], "periodo"?}
+"punti" e "tetto" sono un numero o {"CAMERA": n, "SENATO": m}. "periodo" è "giorno", "settimana" (predefinito), "mese" o
+"totale": per le unità è la durata del tetto, per le fasce il periodo su cui si calcola la quota. Le voci con lo stesso
+"gruppo_tetto" condividono il tetto. Nelle fasce vale la prima soglia raggiunta, in percentuale; "zero" vale per chi non
+ha mai partecipato e va scritta prima della soglia 0.
 """
 
 import collections
 import json
 import statistics
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 
@@ -36,25 +38,39 @@ def _fascia(voce: dict, fatti: dict, camera: str) -> float:
     return 0
 
 
+def _periodo(giorno: str, tipo: str) -> str:
+    if tipo == "settimana":
+        d = date.fromisoformat(giorno)
+        return (d - timedelta(days=d.weekday())).isoformat()
+    return {"giorno": giorno, "mese": giorno[:7], "totale": ""}[tipo]
+
+
 def punteggi(righe: list[dict], tabella: dict) -> dict[str, collections.Counter]:
     """{id: {voce: punti}} sull'intero periodo."""
     out: dict[str, collections.Counter] = {r["id"]: collections.Counter() for r in righe}
+    camera = {r["id"]: r["camera"] for r in righe}
     usati: collections.Counter = collections.Counter()
-    for r in sorted(righe, key=lambda r: r["settimana"]):
-        for v in tabella["voci"]:
-            if r["camera"] not in v.get("camere", ("CAMERA", "SENATO")):
+    ordinate = sorted(righe, key=lambda r: r["data"])
+    for v in tabella["voci"]:
+        camere, tipo = v.get("camere", ("CAMERA", "SENATO")), v.get("periodo", "settimana")
+        if "fasce" in v:
+            somme: dict[tuple, collections.Counter] = collections.defaultdict(collections.Counter)
+            for r in ordinate:
+                if r["camera"] in camere:
+                    somme[r["id"], _periodo(r["data"], tipo)].update({k: r["fatti"].get(k, 0) for k in v["quota"]})
+            for (pid, _), fatti in somme.items():
+                out[pid][v["voce"]] += _fascia(v, fatti, camera[pid])
+            continue
+        for r in ordinate:
+            if r["camera"] not in camere:
                 continue
-            if "fasce" in v:
-                p = _fascia(v, r["fatti"], r["camera"])
-            else:
-                p = (_per(v["punti"], r["camera"]) or 0) * r["fatti"].get(v["fatto"], 0)
-                tetto = _per(v.get("tetto"), r["camera"])
-                if tetto is not None and p > 0:
-                    chiave = (r["id"], v.get("gruppo_tetto", v["voce"]), r["settimana"] if v.get("periodo", "settimana") == "settimana" else None)
-                    p = min(p, max(0, tetto - usati[chiave]))
-                    usati[chiave] += p
-            if p:
-                out[r["id"]][v["voce"]] += p
+            p = (_per(v["punti"], r["camera"]) or 0) * r["fatti"].get(v["fatto"], 0)
+            tetto = _per(v.get("tetto"), r["camera"])
+            if tetto is not None and p > 0:
+                chiave = (r["id"], v.get("gruppo_tetto", v["voce"]), _periodo(r["data"], tipo))
+                p = min(p, max(0, tetto - usati[chiave]))
+                usati[chiave] += p
+            out[r["id"]][v["voce"]] += p
     return out
 
 
