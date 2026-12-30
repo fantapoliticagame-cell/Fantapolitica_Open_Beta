@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+    --font-serif: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+    --color-ink: #111827;
+    --color-paper: #F7F5F0;
+    --color-paper-toned: #EFECE6;
+    --color-rule: #E5E0D8;
+    --color-muted-ink: #57534E;
+    --color-emerald: #059669;
+    --color-coral: #E11D48;
+    --color-gold: #1565C0;
+    --color-gold-bg: #E8F0FB;
+    --color-fanta: #1565C0;
+    --color-politica: #DC2626;
+    --color-cobalt: #2563EB;
+    --color-camera: #B91C1C;
+    --color-senato: #1D4ED8;
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+    --animate-snap: snap 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    --animate-rise: rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-ticker: ticker 38s linear infinite;
+    --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes snap {
+    0% { transform: scale(0.86); }
+    60% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+@keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+@keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55); }
+    100% { box-shadow: 0 0 0 10px rgba(217, 119, 6, 0); }
+}
+
+:root {
+    --background: #F7F5F0;
+    --foreground: #111827;
+    --card: #FFFFFF;
+    --card-foreground: #111827;
+    --popover: #FFFFFF;
+    --popover-foreground: #111827;
+    --primary: #111827;
+    --primary-foreground: #F7F5F0;
+    --secondary: #EFECE6;
+    --secondary-foreground: #111827;
+    --muted: #EFECE6;
+    --muted-foreground: #57534E;
+    --accent: #FEF3C7;
+    --accent-foreground: #111827;
+    --destructive: #E11D48;
+    --border: #E5E0D8;
+    --input: #111827;
+    --ring: #1565C0;
+    --radius: 0.875rem;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+        font-feature-settings: "tnum" 0;
+    }
+    h1, h2, h3, h4 {
+        @apply font-serif;
+    }
+}
+
+@layer components {
+    /* dark surfaces: brighter brand blue so accents stay readable on ink */
+    .on-dark { --color-gold: #6EA8F5; }
+    .card-ink {
+        @apply rounded-[14px] border-[1.5px] border-ink bg-white;
+        box-shadow: 2px 2px 0 #111827;
+        transition: box-shadow 160ms ease, transform 160ms ease, background-color 160ms ease;
+    }
+    .card-ink-hover:hover {
+        box-shadow: 4px 4px 0 #111827;
+        transform: translate(-1px, -1px);
+    }
+    .kicker {
+        @apply uppercase tracking-[0.2em] text-[11px] font-bold text-muted-ink;
+    }
+    .num {
+        @apply font-sans font-bold tabular-nums tracking-tight;
+    }
+    .btn-ink {
+        @apply inline-flex items-center justify-center gap-2 rounded-[12px] border-[1.5px] border-ink bg-ink px-4 py-2.5 text-sm font-bold text-paper min-h-[44px];
+        box-shadow: 2px 2px 0 #DC2626;
+        transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+    }
+    .btn-ink:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #DC2626; }
+    .btn-ink:active { transform: translate(1px, 1px); box-shadow: 0 0 0 #DC2626; }
+    .btn-ink:disabled { opacity: 0.5; pointer-events: none; }
+    .btn-paper {
+        @apply inline-flex items-center justify-center gap-2 rounded-[12px] border-[1.5px] border-ink bg-white px-4 py-2.5 text-sm font-bold text-ink min-h-[44px];
+        box-shadow: 2px 2px 0 #111827;
+        transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+    }
+    .btn-paper:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #111827; background-color: #E8F0FB; }
+    .btn-paper:active { transform: translate(1px, 1px); box-shadow: 0 0 0 #111827; }
+    .btn-paper:disabled { opacity: 0.5; pointer-events: none; }
+    .pill {
+        @apply inline-flex items-center gap-1 rounded-full border border-ink px-2.5 py-0.5 text-[11px] font-bold;
+    }
+    .paper-grain {
+        background-image: radial-gradient(rgba(17, 24, 39, 0.035) 1px, transparent 1px);
+        background-size: 4px 4px;
+    }
+    .rule-double {
+        border-top: 1.5px solid #111827;
+        border-bottom: 1px solid #111827;
+        height: 4px;
+    }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>FantaPolitica · Sei offline</title>
+    <style>
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #F7F5F0; color: #111827; font-family: Georgia, "Times New Roman", serif; }
+      main { max-width: 340px; padding: 28px; border: 1.5px solid #111827; border-radius: 14px; background: #FFFDF9; text-align: left; }
+      img { width: 64px; height: 64px; border-radius: 14px; }
+      p.k { font: 700 11px/1.4 system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #D97706; margin: 16px 0 4px; }
+      h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.1; }
+      p { font: 15px/1.5 system-ui, sans-serif; color: #57534E; }
+      button { margin-top: 8px; padding: 10px 16px; border: 1.5px solid #111827; border-radius: 10px; background: #111827; color: #F7F5F0; font: 700 15px system-ui, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <main data-testid="offline-page">
+      <img src="/icons/icon-192.png" alt="FantaPolitica" />
+      <p class="k">Seduta sospesa</p>
+      <h1>Sei offline</h1>
+      <p>I punteggi arrivano in diretta dagli Open Data: ricollegati a internet per vedere la tua Coalizione aggiornata.</p>
+      <button onclick="location.reload()" data-testid="offline-retry-button">Riprova</button>
+    </main>
+  </body>
+</html>
