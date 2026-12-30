@@ -1,0 +1,13 @@
+{
+ "nome": "Proposta V2, solo base (non approvata)",
+ "voci": [
+  {"voce": "Giornata d'Aula", "quota": ["presenti", "validi"], "periodo": "giorno", "fasce": [[90, 3], [70, 2], [50, 1], ["zero", -3], [0, 0]]},
+  {"voce": "Voto finale su una legge", "fatto": "voto_finale", "punti": 1, "tetto": 4, "periodo": "giorno", "gruppo_tetto": "voti"},
+  {"voce": "Fiducia, bilancio o riforma costituzionale", "fatto": "voto_speciale", "punti": 2, "tetto": 4, "periodo": "giorno", "gruppo_tetto": "voti"},
+  {"voce": "Disegno di legge presentato", "fatto": "ddl_presentati", "punti": 4, "tetto": 8, "periodo": "mese"},
+  {"voce": "Suo disegno di legge approvato", "fatto": "ddl_approvato", "punti": 10},
+  {"voce": "Suo disegno di legge diventato legge", "fatto": "legge_definitiva", "punti": 20},
+  {"voce": "Nomina a relatore", "fatto": "relatore_nomina", "punti": 3},
+  {"voce": "Relatore di atto approvato", "fatto": "relatore_approvato", "punti": 5}
+ ]
+}

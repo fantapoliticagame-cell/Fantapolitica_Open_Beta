@@ -17,6 +17,7 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from etl import camera_web as W
 from etl import opendata as O
 from etl.matching import (NameIndex, group_changes, is_budget_or_constitutional, minister_for, parse_camera_amendment,
                           parse_camera_bill, parse_camera_odg, parse_senato_label)
@@ -39,10 +40,25 @@ def _gov_key(first: str, last: str) -> str:
     return O.normalize_key(first.split()[0], last.split()[0])
 
 
+async def _con_riserva(prima, riserva, nome: str):
+    """Portale dati se risponde, altrimenti l'archivio web della Camera."""
+    try:
+        if r := await prima():
+            return r, False
+        raise RuntimeError("nessun dato")
+    except Exception as exc:
+        print(f"{nome}: portale dati non disponibile ({str(exc)[:80]}), uso l'archivio web", file=sys.stderr)
+        return await riserva(), True
+
+
+async def _deputati() -> list[dict]:
+    return (await _con_riserva(O.fetch_deputies, W.fetch_deputies, "Camera, anagrafica"))[0]
+
+
 async def anagrafica(precedente: list[dict]) -> dict:
     """Ogni fonte è indipendente: se una non risponde si tengono le schede precedenti di quella fonte.
     Senza l'elenco del Governo, resta valido il ruolo già noto; `errors` segnala che i ruoli vanno verificati."""
-    res = await asyncio.gather(O.fetch_deputies(), O.fetch_senators(), O.fetch_government(), return_exceptions=True)
+    res = await asyncio.gather(_deputati(), O.fetch_senators(), O.fetch_government(), return_exceptions=True)
     errors = []
     for name, r in zip(("CAMERA", "SENATO", "GOVERNO"), res):
         # una lista vuota è un guasto della fonte, mai "nessun parlamentare in carica"
@@ -85,7 +101,7 @@ async def anagrafica(precedente: list[dict]) -> dict:
 
 
 # ------------------------------------------------------------------ giornata
-async def costruisci_giornata(day: date, registry: list[dict]) -> dict:
+async def costruisci_giornata(day: date, registry: list[dict], massimo: int | None = None) -> dict:
     gov = [p for p in registry if p["role"] == "GOVERNMENT"]
     events, actions, attendance = [], [], []
 
@@ -133,10 +149,10 @@ async def costruisci_giornata(day: date, registry: list[dict]) -> dict:
 
     errors: list[str] = []
     try:
-        cam = await O.fetch_camera_day(day)
+        cam, dal_web = await _con_riserva(lambda: O.fetch_camera_day(day), lambda: W.fetch_camera_day(day, registry, massimo), "Camera, voti")
     except Exception as exc:
         print(f"ATTENZIONE Camera {day}: {str(exc)[:160]}", file=sys.stderr)
-        cam, errors = {"votazioni": [], "counts": {}, "special": {}}, errors + ["CAMERA"]
+        cam, dal_web, errors = {"votazioni": [], "counts": {}, "special": {}}, False, errors + ["CAMERA"]
     for uri, c in cam["counts"].items():
         attendance.append({"politician_id": dep_id(uri), "source_system": "CAMERA", **c})
     for v in cam["votazioni"]:
@@ -144,12 +160,15 @@ async def costruisci_giornata(day: date, registry: list[dict]) -> dict:
         try:
             if v["uri"] in cam["special"]:
                 bill, n = None, parse_camera_bill(v["title"]) if v["final"] else None
-                if n:
+                if n and dal_web:
+                    bill = await O.fetch_camera_bill_senato(n, day)
+                    bill["relatori"] = [x for x in (idx["CAMERA"].match(nm) for nm in bill["relatori_nomi"]) if x]
+                elif n:
                     bill = await O.fetch_camera_bill(n, day)
                     names = await O.fetch_camera_relatori(bill["report_url"]) if bill["report_url"] and v["approved"] else []
                     bill["relatori"] = [x for x in (idx["CAMERA"].match(nm) for nm in names) if x]
                 add_votes("CAMERA", v, cam["special"][v["uri"]], dep_id, bill)
-            elif v["approved"]:
+            elif v["approved"] and not dal_web:  # i titoli dell'archivio web non hanno i firmatari
                 em, odg = parse_camera_amendment(v["title"]), parse_camera_odg(v["title"])
                 pid = idx["CAMERA"].match(em[1]) if em else (await O.fetch_camera_odg_signer(odg) if odg else None)
                 if pid:
@@ -232,6 +251,7 @@ async def main() -> None:
     ap.add_argument("comando", choices=["anagrafica", "giorno"])
     ap.add_argument("--data", type=date.fromisoformat)
     ap.add_argument("--out", type=Path, default=Path("dati"))
+    ap.add_argument("--massimo", type=int, help="archivio web della Camera: votazioni ordinarie da leggere al massimo (predefinito: tutte)")
     a = ap.parse_args()
     reg_path = a.out / "anagrafica.json"
     reg = _leggi(reg_path, {"politicians": []})
@@ -245,7 +265,7 @@ async def main() -> None:
     if not reg["politicians"]:
         ap.error("manca l'anagrafica: esegui prima il comando 'anagrafica'")
     path = a.out / "giorni" / f"{a.data}.json"
-    day = unisci(_leggi(path, None), await costruisci_giornata(a.data, reg["politicians"]))
+    day = unisci(_leggi(path, None), await costruisci_giornata(a.data, reg["politicians"], a.massimo))
     _scrivi(path, day)
     print(json.dumps(day["summary"], ensure_ascii=False))
 

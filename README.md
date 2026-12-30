@@ -4,7 +4,7 @@ Fantasy game sul Parlamento italiano: si compone una squadra di politici che fa 
 
 | Cartella | Contenuto | Stato |
 |---|---|---|
-| `motore/` | Regole, calcolo dei punti, lettura dei dati di Camera e Senato (Python) | Senato funzionante; Camera in attesa della fonte |
+| `motore/` | Regole, calcolo dei punti, lettura dei dati di Camera e Senato (Python) | Senato funzionante; Camera dall'archivio web, lenta |
 | `interfaccia/` | App web (React) dal prototipo, senza i componenti di Emergent | Si compila; senza backend non è ancora giocabile |
 
 Backend e database vanno riscritti per Cloudflare. Fino ad allora il repository non pubblica nulla.
@@ -17,6 +17,7 @@ pip install -r requirements.txt
 python -m pytest -q
 python -m etl.giornata anagrafica --out dati
 python -m etl.giornata giorno --data 2026-12-29 --out dati
+python -m simulazione.simula fatti.json simulazione/tabelle/prototipo.json   # formato dei file in simulazione/simula.py
 ```
 
 ## Interfaccia
@@ -39,7 +40,7 @@ npm run dev   # http://localhost:3000, le richieste /api vanno a :8001
 ## Da fare
 
 - **I valori dei punti sono ancora quelli del prototipo** e favoriscono la maggioranza: vanno rivisti con una simulazione.
-- Lettore della Camera dall'archivio web delle votazioni: l'API ufficiale è chiusa per manutenzione, riapertura annunciata entro il 25 gennaio 2027. Le correzioni per la Camera sono provate solo con dati di esempio.
+- Camera: finché `dati.camera.it/sparql` è chiuso (riapertura annunciata entro il 25 gennaio 2027) si legge l'archivio web, una pagina per votazione. Il sito rifiuta una parte delle richieste automatiche anche a ritmo lento: `--massimo` limita le votazioni ordinarie lette, quelle finali e di fiducia si leggono sempre. Qui emendamenti, ordini del giorno e cambi di gruppo non si attribuiscono.
 - Elenco dei ministri: arriva dalla stessa API della Camera. Finché è chiusa, i senatori al governo risultano semplici senatori.
 - Atti della domenica e dati in ritardo: la chiusura della settimana va definita nel nuovo backend.
 - Ritratti dei politici: esclusi in attesa della verifica legale. L'interfaccia mostra le iniziali.
