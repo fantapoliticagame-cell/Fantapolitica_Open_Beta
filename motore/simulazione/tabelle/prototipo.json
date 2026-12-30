@@ -1,0 +1,15 @@
+{
+ "nome": "Regole del prototipo",
+ "voci": [
+  {"voce": "Presenze", "quota": ["presenti", "validi"], "fasce": [[90, {"CAMERA": 6, "SENATO": 8}], [70, {"CAMERA": 3, "SENATO": 4}], [50, 0], ["zero", {"CAMERA": -8, "SENATO": -10}], [0, {"CAMERA": -4, "SENATO": -5}]]},
+  {"voce": "Favorevole ad atto approvato", "fatto": "finale_si_approvato", "punti": {"CAMERA": 1, "SENATO": 2}, "tetto": {"CAMERA": 5, "SENATO": 6}},
+  {"voce": "Contrario ad atto respinto", "fatto": "finale_no_respinto", "punti": {"CAMERA": 3, "SENATO": 5}},
+  {"voce": "Favorevole ad atto respinto", "fatto": "finale_si_respinto", "punti": {"CAMERA": -4, "SENATO": -5}},
+  {"voce": "Bilancio e riforme costituzionali", "fatto": "bilancio_si", "punti": {"CAMERA": 5, "SENATO": 7}},
+  {"voce": "Fiducia", "fatto": "fiducia_si", "punti": {"CAMERA": 2, "SENATO": 3}},
+  {"voce": "Relatore di atto approvato", "fatto": "relatore_approvato", "punti": 3},
+  {"voce": "Primo firmatario di legge definitiva", "fatto": "legge_definitiva", "punti": 10},
+  {"voce": "Emendamento approvato", "fatto": "emendamento_approvato", "punti": 3},
+  {"voce": "Ordine del giorno approvato", "fatto": "odg_approvato", "punti": 2}
+ ]
+}

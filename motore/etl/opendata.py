@@ -36,6 +36,8 @@ async def _sparql(endpoint: str, query: str, retries: int = 4) -> list[dict]:
                 return [{k: v["value"] for k, v in row.items()} for row in rows]
         except Exception as exc:  # network hiccups on public endpoints are common
             last = exc
+            if endpoint == CAMERA_SPARQL and isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 403:
+                break  # portale chiuso per manutenzione: riprovare non serve
             await asyncio.sleep((3, 8, 20, 30)[min(attempt, 3)])  # public endpoints often 503 for a few seconds
     raise RuntimeError(f"SPARQL {endpoint} failed: {last}")
 
@@ -289,6 +291,43 @@ async def fetch_senato_bill(vote_uri: str, day: date) -> dict:
     return {"url": ddl, "title": rows[0].get("ti"), "nature": rows[0].get("nat"),
             "definitive": senato_definitive(rows[0].get("st"), rows[0].get("ds"), day),
             "relatori": ["sen-" + r["s"].rsplit("/", 1)[-1] for r in rel], "signers": list(signers.values())}
+
+
+# ------------------------------------------------------------------ Camera senza dati.camera.it
+# L'API del Senato pubblica anche gli atti della Camera e il codice dei deputati che li hanno firmati.
+async def fetch_camera_ids() -> dict[str, str]:
+    """Nome e cognome come scritti dal Senato → codice Camera, per chi ha firmato almeno un atto in questa legislatura."""
+    q = f"""PREFIX osr: <http://dati.senato.it/osr/> SELECT DISTINCT ?u ?n WHERE {{ ?i <http://dati.camera.it/ocd/rif_deputato> ?u; osr:presentatore ?n.
+      FILTER(STRENDS(STR(?u), "_{LEG}")) }}"""
+    out = {}
+    for r in await _sparql(SENATO_SPARQL, q):
+        m = re.search(r"d(\d+)_", r["u"])
+        if m:
+            out[re.sub(r"^On\.\s*|\s*\(.*$", "", r["n"]).strip()] = m.group(1)
+    return out
+
+
+async def fetch_camera_bill_senato(number: str, day: date) -> dict:
+    """Come `fetch_camera_bill`, ma dall'API del Senato. Relatori: solo quelli per l'Aula, non di minoranza."""
+    pre = "PREFIX osr: <http://dati.senato.it/osr/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>"
+    rows = await _sparql(SENATO_SPARQL, f"""{pre} SELECT DISTINCT ?ddl ?ti ?nat ?st ?ds WHERE {{ ?ddl a osr:Ddl; osr:legislatura {LEG}; osr:fase ?f.
+      FILTER(STR(?f) = "C.{number}") OPTIONAL {{ ?ddl osr:titolo ?ti }} OPTIONAL {{ ?ddl osr:natura ?nat }}
+      OPTIONAL {{ ?ddl osr:statoDdl ?st }} OPTIONAL {{ ?ddl osr:dataStatoDdl ?ds }} }}""")
+    if not rows:
+        raise RuntimeError(f"atto C.{number} non trovato nell'API del Senato")
+    b = rows[0]
+    rel, ini = await asyncio.gather(
+        _sparql(SENATO_SPARQL, f"""{pre} SELECT DISTINCT ?n WHERE {{ <{b['ddl']}> osr:relatore ?r. ?r osr:organo ?o; rdfs:label ?n. FILTER(STR(?o) = "assemblea")
+          FILTER NOT EXISTS {{ ?r osr:diMinoranza ?m. FILTER(STR(?m) = "1") }} }}"""),
+        _sparql(SENATO_SPARQL, f"""{pre} SELECT DISTINCT ?n ?u ?s WHERE {{ <{b['ddl']}> osr:iniziativa ?i. ?i osr:primoFirmatario ?pf; osr:presentatore ?n.
+          FILTER(STR(?pf) = "1") OPTIONAL {{ ?i <http://dati.camera.it/ocd/rif_deputato> ?u }} OPTIONAL {{ ?i osr:senatore ?s }} }}"""))
+    signers = []
+    for r in ini:
+        m = re.search(r"d(\d+)_", r.get("u") or "")
+        signers.append({"id": f"dep-{m.group(1)}"} if m else {"id": "sen-" + r["s"].rsplit("/", 1)[-1]} if r.get("s")
+                       else {"name": re.sub(r"^\S+\.\s*|\s*\(.*$", "", r["n"]).strip()})
+    return {"url": b["ddl"], "title": b.get("ti"), "nature": b.get("nat"), "definitive": senato_definitive(b.get("st"), b.get("ds"), day),
+            "relatori_nomi": [re.sub(r"^On\.\s*", "", r["n"]).strip() for r in rel], "signers": signers}
 
 
 # ------------------------------------------------------------------ pagine web

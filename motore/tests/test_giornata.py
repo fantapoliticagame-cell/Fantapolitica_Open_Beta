@@ -4,6 +4,7 @@ from datetime import date
 
 import pytest
 
+from etl import camera_web as W
 from etl import giornata as G
 from etl import matching as M
 from etl import opendata as O
@@ -77,6 +78,7 @@ async def _down(*_a, **_k):
 
 async def test_registry_survives_a_source_down(monkeypatch):
     monkeypatch.setattr(O, "fetch_deputies", _down)
+    monkeypatch.setattr(W, "fetch_deputies", _down)
     monkeypatch.setattr(O, "fetch_government", _down)
 
     async def sens():
@@ -99,6 +101,7 @@ async def test_senate_budget_day_end_to_end(monkeypatch):
     async def bill(_u, _d):
         return {"url": "x", "title": "Bilancio di previsione dello Stato", "nature": None, "definitive": True, "relatori": ["sen-3"], "signers": [{"id": "sen-2"}]}
     monkeypatch.setattr(O, "fetch_camera_day", _down)
+    monkeypatch.setattr(W, "fetch_camera_day", _down)
     monkeypatch.setattr(O, "fetch_senato_day", day)
     monkeypatch.setattr(O, "fetch_senato_bill", bill)
     r = await G.costruisci_giornata(DAY, SEN)
