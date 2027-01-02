@@ -12,7 +12,7 @@ export function Struttura() {
   return (
     <div className="flex min-h-dvh flex-col bg-paper paper-grain">
       <p className="bg-ink px-4 py-2 text-center text-[13px] font-semibold text-paper">
-        Versione di prova: si consulta, non si gioca ancora. <Link to="/punteggi" className="underline underline-offset-2">I punteggi non sono definitivi</Link>
+        Per ora si consulta, non si gioca ancora. <Link to="/punteggi" className="underline underline-offset-2">Come si fanno i punti</Link>
       </p>
       <header className="border-b-[1.5px] border-ink bg-paper">
         <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 pt-3 sm:flex-row sm:items-end sm:justify-between">

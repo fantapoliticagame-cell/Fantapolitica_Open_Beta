@@ -83,6 +83,19 @@ def componi_giorno(day: str, votazioni: list[dict], ruoli: dict[str, dict[str, s
             "presenze": {s: dict(c) for s, c in presenze.items()}, "prove": sorted(prove, key=lambda p: (p["id"], p["url"]))}
 
 
+def cambi_gruppo(adesioni: list[dict], da: date, a: date) -> list[dict]:
+    """Passaggi a un gruppo diverso. Una nuova adesione allo stesso gruppo (per esempio un cambio di carica) non conta."""
+    per = collections.defaultdict(set)
+    for r in adesioni:
+        per[r["s"]].add((r["da"], r["g"], r.get("t") or "altro gruppo"))
+    out = []
+    for s, x in per.items():
+        x = sorted(x)
+        out += [{"id": pid(s), "data": dopo[0], "fatto": "cambio_gruppo", "titolo": f"Da {prima[2]} a {dopo[2]}", "url": pagina(s)}
+                for prima, dopo in zip(x, x[1:]) if prima[1] != dopo[1] and str(da) <= dopo[0] <= str(a)]
+    return out
+
+
 async def atti_periodo(da: date, a: date) -> list[dict]:
     """[{id, data, fatto, titolo, url, nota?}] per disegni di legge, relatori, atti ispettivi e interventi in Aula."""
     fra = lambda x: f'FILTER(STR({x}) >= "{da}" && STR({x}) <= "{a}")'  # noqa: E731
@@ -107,6 +120,9 @@ async def atti_periodo(da: date, a: date) -> list[dict]:
     for (_, s, tipo), r in prime.items():
         if str(da) <= r["ds"] <= str(a):
             out.append({"id": pid(s), "data": r["ds"], "fatto": "legge_definitiva" if tipo == "legge" else "ddl_approvato", "titolo": r.get("t", ""), "url": pagina(r["d"])})
+    out += cambi_gruppo(await _q(f"""PREFIX ocd: <http://dati.camera.it/ocd/>
+      SELECT DISTINCT ?s ?g ?da ?t WHERE {{ ?s a osr:Senatore; ocd:aderisce ?a. ?a osr:legislatura {LEG}; osr:gruppo ?g; osr:inizio ?da.
+        OPTIONAL {{ ?g osr:denominazione ?dn. ?dn osr:titoloBreve ?t. FILTER NOT EXISTS {{ ?dn osr:fine ?df }} }} }}"""), da, a)
     # relatori al Senato: una nomina e un'approvazione per atto, in commissione o in Aula
     nomine: dict[tuple, dict] = {}
     approvati: dict[tuple, dict] = {}

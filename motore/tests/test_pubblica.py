@@ -7,7 +7,7 @@ from pathlib import Path
 import pubblica as P
 from etl import senato_fatti as S
 
-TABELLA = json.loads((Path(P.__file__).parent / "simulazione" / "tabelle" / "proposta_v2_attivita.json").read_text(encoding="utf-8"))
+TABELLA = json.loads((Path(P.__file__).parent / "simulazione" / "tabelle" / "definitiva.json").read_text(encoding="utf-8"))
 RUOLI = {"governo": {"sen-4": "D"}, "presidente_senato": {}}
 
 
@@ -86,3 +86,11 @@ async def test_second_reading_is_neither_a_new_bill_nor_a_new_approval(monkeypat
     monkeypatch.setattr(S, "_q", finta)
     atti = await S.atti_periodo(date(2026, 12, 1), date(2026, 12, 31))
     assert [(x["fatto"], x["data"]) for x in atti] == [("ddl_approvato", "2026-12-09")]
+
+
+def test_group_change_ignores_renewed_membership():
+    u = "http://dati.senato.it/senatore/"
+    adesioni = [{"s": u + "1", "g": "A", "da": "2022-10-18", "t": "Alfa"}, {"s": u + "1", "g": "B", "da": "2026-12-03", "t": "Beta"},
+                {"s": u + "2", "g": "A", "da": "2022-10-18"}, {"s": u + "2", "g": "A", "da": "2026-12-03"}, {"s": u + "3", "g": "A", "da": "2026-12-29"}]
+    cambi = S.cambi_gruppo(adesioni, date(2026, 12, 1), date(2026, 12, 31))
+    assert [(c["id"], c["data"], c["titolo"]) for c in cambi] == [("sen-1", "2026-12-03", "Da Alfa a Beta")]

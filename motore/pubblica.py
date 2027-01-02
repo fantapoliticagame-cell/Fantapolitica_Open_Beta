@@ -1,7 +1,7 @@
 """Genera i file che il sito legge: punti, classifica e schede dei senatori, elenco dei deputati.
 
 Uso (da motore/):
-    python pubblica.py --dal 2026-10-01 --al 2026-12-29 --tabella simulazione/tabelle/proposta_v2_attivita.json
+    python pubblica.py --dal 2026-10-01 --al 2027-01-01 --tabella simulazione/tabelle/definitiva.json
 
 Le giornate lette restano in archivio/senato: si rileggono solo quelle mancanti, incomplete o degli ultimi 7 giorni.
 Se la fonte non risponde il comando si ferma senza toccare i file già pubblicati.

@@ -125,7 +125,7 @@ export function Classifica() {
       {fuori.length > 0 && (
         <section className="mt-8">
           <h2 className="font-serif text-2xl font-black">Fuori classifica</h2>
-          <p className="mb-3 mt-1 max-w-prose text-[15px] text-muted-ink">Chi è al governo avrà un punteggio proprio, basato sugli atti del governo. Presidente del Senato e senatori a vita non fanno punti.</p>
+          <p className="mb-3 mt-1 max-w-prose text-[15px] text-muted-ink">I ministri avranno un punteggio proprio, basato sugli atti del governo. Sottosegretari e viceministri, presidente del Senato e senatori a vita non fanno punti.</p>
           <ul className={ELENCO}>
             {fuori.map((s) => (
               <li key={s.id} className="flex items-center gap-3 px-3 py-2.5">
@@ -280,13 +280,13 @@ const TABELLA: [string, string, string][] = [
   ["Atto di cui è relatore approvato in Aula", "+5", ""],
   ["Interrogazione o mozione presentata", "+2", "Solo il primo firmatario, una al giorno"],
   ["Giorno con almeno un intervento in Aula", "+2", "Conta il giorno, non il numero di interventi"],
+  ["Cambio di gruppo", "−5", "Dalla data ufficiale di adesione al nuovo gruppo"],
 ];
 
 export function Punteggi() {
   return (
     <>
       <Titolo sotto="Si premia chi partecipa e lavora, non chi vota in un certo modo.">Come si fanno i punti</Titolo>
-      <p className="card-ink mb-5 bg-gold-bg p-4 text-[15px]"><b>Punteggi di prova.</b> I valori possono cambiare prima dell'apertura del gioco.</p>
       <ul className={ELENCO}>
         {TABELLA.map(([voce, p, nota]) => (
           <li key={voce} className="flex items-center gap-4 px-4 py-3">
@@ -297,7 +297,7 @@ export function Punteggi() {
       </ul>
       <div className="mt-6 max-w-prose space-y-3 text-[15px] leading-relaxed">
         <p><b>Da dove arrivano i dati.</b> Dal portale dei dati aperti del Senato. Nelle schede ogni atto rimanda alla sua pagina ufficiale; le presenze sono contate da noi sulle votazioni del giorno.</p>
-        <p><b>Che cosa manca.</b> I punti dei deputati, quelli dei membri del governo e i cambi di gruppo. Il Senato pubblica le assenze ma non il motivo, quindi qui pesano tutte allo stesso modo, missioni escluse. Gli interventi di chi presiede l'Aula sono ancora contati come gli altri.</p>
+        <p><b>Che cosa manca.</b> I punti dei deputati e quelli dei ministri. Il Senato pubblica le assenze ma non il motivo, quindi qui pesano tutte allo stesso modo, missioni escluse. Gli interventi fatti presiedendo l'Aula non dovrebbero dare punti, ma per ora sono contati come gli altri. I punti possono essere corretti nei 7 giorni successivi.</p>
       </div>
     </>
   );

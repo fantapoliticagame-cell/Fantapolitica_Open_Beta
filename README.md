@@ -24,7 +24,7 @@ python -m simulazione.simula fatti.json simulazione/tabelle/prototipo.json   # f
 
 ```bash
 cd motore
-python pubblica.py --dal 2026-10-01 --al 2026-12-29 --tabella simulazione/tabelle/proposta_v2_attivita.json
+python pubblica.py --dal 2026-10-01 --al 2027-01-01 --tabella simulazione/tabelle/definitiva.json
 ```
 
 Rilegge le giornate mancanti e gli ultimi sette giorni, poi riscrive `interfaccia/public/dati/`. Se il Senato non risponde si ferma e i dati pubblicati restano com'erano. Le giornate lette stanno in `motore/archivio/senato/`.
@@ -52,7 +52,7 @@ npm run dev   # sito di consultazione; con VITE_MODO=gioco parte il gioco comple
 
 ## Da fare
 
-- **I punti mostrati online sono una proposta non ancora approvata** (`simulazione/tabelle/proposta_v2_attivita.json`). Il motore del gioco usa ancora quelli del prototipo.
+- I punti definitivi (`simulazione/tabelle/definitiva.json`, approvati il 2 gennaio 2027) valgono per il sito. Il motore del gioco usa ancora quelli del prototipo; mancano i punti dei ministri.
 - Togliere `noindex` da `interfaccia/index.html` all'apertura al pubblico.
 - Chi presiede l'Aula riceve punti per gli interventi come gli altri: vanno distinti.
 - Camera: finché `dati.camera.it/sparql` è chiuso (riapertura annunciata entro il 25 gennaio 2027) si legge l'archivio web, una pagina per votazione. Il sito rifiuta una parte delle richieste automatiche anche a ritmo lento: `--massimo` limita le votazioni ordinarie lette, quelle finali e di fiducia si leggono sempre. Qui emendamenti, ordini del giorno e cambi di gruppo non si attribuiscono.
