@@ -10,11 +10,11 @@ export interface Senatore extends Persona {
 export interface FuoriClassifica extends Persona { fuori: string }
 export interface Evento { titolo: string; url: string; esito: string | null }
 export interface Indice {
-  dal: string; al: string; ultima_seduta: string | null; giornate: number; votazioni: number; settimane: string[];
+  dal: string; al: string; ultima_seduta: string | null; giornate: number; votazioni: number; settimane: string[]; categorie: Record<string, number[]>;
   senatori: Senatore[]; fuori: FuoriClassifica[];
   sedute: { data: string; votazioni: number; eventi: Evento[] }[];
 }
-export type Scheda = Persona & Partial<Senatore> & { fuori?: string; voci: Record<string, number>; dettaglio: RigaPunti[] };
+export type Scheda = Persona & Partial<Senatore> & { fuori?: string; voci: Record<string, number>; categorie: Record<string, number[]>; dettaglio: RigaPunti[] };
 export interface Deputato { id: string; nome: string; cognome: string; gruppo: string; url: string | null }
 
 async function leggi<T>(file: string): Promise<T> {
@@ -35,3 +35,7 @@ export const dataPiena = (iso: string) => giorno(iso, { day: "numeric", month: "
 export const punti = (n: number) => (n > 0 ? `+${n}` : String(n).replace("-", "−"));
 export const colorePunti = (n: number) => (n > 0 ? "text-emerald" : n < 0 ? "text-coral" : "text-muted-ink");
 export const senzaAccenti = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const DUE = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/** Media settimanale: punti della settimana diviso 7, arrotondata solo qui. */
+export const media = (puntiSettimana: number) => DUE.format(Math.round((puntiSettimana / 7) * 100) / 100 || 0).replace("-", "−");
+export const spostaGiorni = (iso: string, n: number) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };

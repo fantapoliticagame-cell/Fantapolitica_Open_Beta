@@ -31,7 +31,7 @@ Rilegge le giornate mancanti e gli ultimi sette giorni, poi riscrive `interfacci
 
 `motore/config/ruoli_senato.json` (senatori al governo) è scritto a mano: va aggiornato a ogni cambio di incarico. `motore/config/deputati.json` viene dal voto del 23 dicembre 2026.
 
-Regole che non si vedono dai dati: una legge che torna in una Camera che l'aveva già approvata non dà altri punti; chi entra in carica durante la legislatura fa punti dal giorno dopo.
+Regole che non si vedono dai dati: una legge che torna in una Camera che l'aveva già approvata non dà altri punti; chi entra in carica durante la legislatura fa punti dal giorno dopo; gli interventi di chi presiede l'Aula (chi ha presieduto almeno una votazione nel periodo o nei 90 giorni prima) non si contano, perché la fonte non dice se parla da senatore.
 
 ## Interfaccia
 
@@ -54,7 +54,6 @@ npm run dev   # sito di consultazione; con VITE_MODO=gioco parte il gioco comple
 
 - I punti definitivi (`simulazione/tabelle/definitiva.json`, approvati il 2 gennaio 2027) valgono per il sito. Il motore del gioco usa ancora quelli del prototipo; mancano i punti dei ministri.
 - Togliere `noindex` da `interfaccia/index.html` all'apertura al pubblico.
-- Chi presiede l'Aula riceve punti per gli interventi come gli altri: vanno distinti.
 - Camera: finché `dati.camera.it/sparql` è chiuso (riapertura annunciata entro il 25 gennaio 2027) si legge l'archivio web, una pagina per votazione. Il sito rifiuta una parte delle richieste automatiche anche a ritmo lento: `--massimo` limita le votazioni ordinarie lette, quelle finali e di fiducia si leggono sempre. Qui emendamenti, ordini del giorno e cambi di gruppo non si attribuiscono.
 - Elenco dei ministri: arriva dalla stessa API della Camera. Finché è chiusa, i senatori al governo risultano semplici senatori.
 - Atti della domenica e dati in ritardo: la chiusura della settimana va definita nel nuovo backend.

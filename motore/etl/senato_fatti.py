@@ -7,7 +7,7 @@ interventi. Ogni fatto porta con sé titolo e pagina ufficiale. L'API rifiuta le
 import asyncio
 import collections
 import re
-from datetime import date
+from datetime import date, timedelta
 
 from etl.matching import is_budget_or_constitutional
 from etl.opendata import LEG, SENATO_SPARQL, _sparql, senato_definitive
@@ -140,8 +140,14 @@ async def atti_periodo(da: date, a: date) -> list[dict]:
     for r in await _q(f"""SELECT DISTINCT ?x ?l ?d ?s WHERE {{ ?x a osr:SindacatoIspettivo; osr:legislatura {LEG}; rdfs:label ?l; osr:dataPresentazione ?d; osr:iniziativa ?i.
       ?i osr:senatore ?s. FILTER(STRENDS(STR(?i), "-1")) {fra("?d")} }}"""):
         out.append({"id": pid(r["s"]), "data": r["d"], "fatto": "atti_ispettivi", "titolo": re.sub(r"\s*\(.*$", "", r["l"]), "url": pagina(r["x"])})
+    # I dati non dicono se chi parla sta presiedendo: per chi presiede l'Aula (presidente e vicepresidenti) gli interventi
+    # aprono quasi sempre la discussione, quindi non si contano. Si riconoscono dalle votazioni che hanno presieduto.
+    presiede = {r["s"] for r in await _q(f"""SELECT DISTINCT ?s WHERE {{ ?v a osr:Votazione; osr:presidente ?s; osr:seduta ?se. ?se osr:dataSeduta ?d.
+      FILTER(STR(?d) >= "{da - timedelta(days=90)}" && STR(?d) <= "{a}") }}""")}
     for r in await _q(f"""SELECT ?s ?d (COUNT(DISTINCT ?x) AS ?n) (MIN(STR(?x)) AS ?u) WHERE {{ ?s osr:interviene ?x. ?x osr:seduta ?se. ?se a osr:SedutaAssemblea; osr:dataSeduta ?d.
       {fra("?d")} }} GROUP BY ?s ?d"""):
+        if r["s"] in presiede:
+            continue
         n = int(r["n"])
         out.append({"id": pid(r["s"]), "data": r["d"], "fatto": "giorno_intervento_aula", "titolo": "1 intervento" if n == 1 else f"{n} interventi", "url": pagina(r["u"])})
     return sorted(out, key=lambda x: (x["data"], x["id"], x["fatto"], x["url"]))

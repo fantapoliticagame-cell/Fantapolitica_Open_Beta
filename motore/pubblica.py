@@ -73,7 +73,12 @@ def componi(giorni: list[dict], atti: list[dict], senatori: list[dict], ruoli: d
             f = presenze[d["id"], d["data"]]
             extra = {"presenti": f.get("presenti", 0), "votazioni": f.get("validi", 0)} if d["voce"] not in fatto_di.values() else {}
             righe_punti[d["id"]].append({"data": d["data"], "voce": d["voce"], "punti": d["punti"], "atti": prove.get((d["id"], d["voce"], d["data"]), []), **extra})
-    settimane = sorted({lunedi(r["data"]) for r in righe})
+    # tutte le settimane, anche senza sedute: la media settimanale divide sempre per 7
+    primo = date.fromisoformat(lunedi(da.isoformat()))
+    settimane = [(primo + timedelta(days=x)).isoformat() for x in range(0, (a - primo).days + 1, 7)]
+    categoria = {v["voce"]: v["categoria"] for v in tabella["voci"]}
+    categorie = list(dict.fromkeys(categoria.values()))
+    punti_cat = {i: {c: [0] * len(settimane) for c in categorie} for i in chi}
     ultimo = giorni[-1]["data"] if giorni else None
     nuovi = {i for i in chi if (inizio.get(i) or "") >= da.isoformat()}
     for i, s in chi.items():
@@ -84,16 +89,17 @@ def componi(giorni: list[dict], atti: list[dict], senatori: list[dict], ruoli: d
         per_sett = collections.Counter()
         for x in p:
             per_sett[lunedi(x["data"])] += x["punti"]
+            punti_cat[i][categoria[x["voce"]]][settimane.index(lunedi(x["data"]))] += x["punti"]
         s.update(punti=sum(x["punti"] for x in p), presenza=round(100 * pres / val) if val else None, settimane=[per_sett[w] for w in settimane],
                  ultimo=sum(x["punti"] for x in p if x["data"] == ultimo))
     ordine = sorted(chi.values(), key=lambda s: (-s["punti"], s["cognome"], s["nome"]))
     for s in ordine:
         s["posizione"] = 1 + sum(x["punti"] > s["punti"] for x in ordine)
     schede = {i: {**s, "voci": {v["voce"]: sum(x["punti"] for x in p if x["voce"] == v["voce"]) for v in tabella["voci"] if any(x["voce"] == v["voce"] for x in p)},
-                  "dettaglio": sorted(p, key=lambda x: (x["data"], abs(x["punti"])), reverse=True)} for i, s in chi.items() for p in [righe_punti[i]]}
-    schede |= {i: {**s, "voci": {}, "dettaglio": []} for i, s in fuori.items()}
+                  "categorie": punti_cat[i], "dettaglio": sorted(p, key=lambda x: (x["data"], abs(x["punti"])), reverse=True)} for i, s in chi.items() for p in [righe_punti[i]]}
+    schede |= {i: {**s, "voci": {}, "categorie": {}, "dettaglio": []} for i, s in fuori.items()}
     indice = {"dal": da.isoformat(), "al": a.isoformat(), "ultima_seduta": ultimo, "giornate": len(giorni), "votazioni": sum(g["votazioni"] for g in giorni),
-              "settimane": settimane, "senatori": ordine, "fuori": sorted(fuori.values(), key=lambda s: s["cognome"]),
+              "settimane": settimane, "categorie": {c: [sum(punti_cat[i][c][n] for i in chi) for n in range(len(settimane))] for c in categorie}, "senatori": ordine, "fuori": sorted(fuori.values(), key=lambda s: s["cognome"]),
               "sedute": [{"data": g["data"], "votazioni": g["votazioni"], "eventi": g["eventi"]} for g in reversed(giorni)]}
     return indice, schede
 
