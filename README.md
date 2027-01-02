@@ -5,9 +5,9 @@ Fantasy game sul Parlamento italiano: si compone una squadra di politici che fa 
 | Cartella | Contenuto | Stato |
 |---|---|---|
 | `motore/` | Regole, calcolo dei punti, lettura dei dati di Camera e Senato (Python) | Senato funzionante; Camera dall'archivio web, lenta |
-| `interfaccia/` | App web (React) dal prototipo, senza i componenti di Emergent | Si compila; senza backend non è ancora giocabile |
+| `interfaccia/` | App web (React) dal prototipo, senza i componenti di Emergent | Online in sola consultazione; il gioco si compila ma manca il backend |
 
-Backend e database vanno riscritti per Cloudflare. Fino ad allora il repository non pubblica nulla.
+Ogni modifica che arriva su `main` va online: Cloudflare compila `interfaccia/` e pubblica solo file statici (`wrangler.jsonc`). Backend e database vanno ancora riscritti.
 
 ## Motore
 
@@ -20,13 +20,26 @@ python -m etl.giornata giorno --data 2026-12-29 --out dati
 python -m simulazione.simula fatti.json simulazione/tabelle/prototipo.json   # formato dei file in simulazione/simula.py
 ```
 
+### Aggiornare i dati del sito
+
+```bash
+cd motore
+python pubblica.py --dal 2026-10-01 --al 2027-01-01 --tabella simulazione/tabelle/definitiva.json
+```
+
+Rilegge le giornate mancanti e gli ultimi sette giorni, poi riscrive `interfaccia/public/dati/`. Se il Senato non risponde si ferma e i dati pubblicati restano com'erano. Le giornate lette stanno in `motore/archivio/senato/`.
+
+`motore/config/ruoli_senato.json` (senatori al governo) è scritto a mano: va aggiornato a ogni cambio di incarico. `motore/config/deputati.json` viene dal voto del 23 dicembre 2026.
+
+Regole che non si vedono dai dati: una legge che torna in una Camera che l'aveva già approvata non dà altri punti; chi entra in carica durante la legislatura fa punti dal giorno dopo.
+
 ## Interfaccia
 
 ```bash
 cd interfaccia
 npm ci
 npm run typecheck && npm run build
-npm run dev   # http://localhost:3000, le richieste /api vanno a :8001
+npm run dev   # sito di consultazione; con VITE_MODO=gioco parte il gioco completo. http://localhost:3000, le richieste /api vanno a :8001
 ```
 
 ## Correzioni rispetto al prototipo
@@ -39,7 +52,9 @@ npm run dev   # http://localhost:3000, le richieste /api vanno a :8001
 
 ## Da fare
 
-- **I valori dei punti sono ancora quelli del prototipo** e favoriscono la maggioranza: vanno rivisti con una simulazione.
+- I punti definitivi (`simulazione/tabelle/definitiva.json`, approvati il 2 gennaio 2027) valgono per il sito. Il motore del gioco usa ancora quelli del prototipo; mancano i punti dei ministri.
+- Togliere `noindex` da `interfaccia/index.html` all'apertura al pubblico.
+- Chi presiede l'Aula riceve punti per gli interventi come gli altri: vanno distinti.
 - Camera: finché `dati.camera.it/sparql` è chiuso (riapertura annunciata entro il 25 gennaio 2027) si legge l'archivio web, una pagina per votazione. Il sito rifiuta una parte delle richieste automatiche anche a ritmo lento: `--massimo` limita le votazioni ordinarie lette, quelle finali e di fiducia si leggono sempre. Qui emendamenti, ordini del giorno e cambi di gruppo non si attribuiscono.
 - Elenco dei ministri: arriva dalla stessa API della Camera. Finché è chiusa, i senatori al governo risultano semplici senatori.
 - Atti della domenica e dati in ritardo: la chiusura della settimana va definita nel nuovo backend.

@@ -1,5 +1,5 @@
 {
- "nome": "Proposta V2, base e attività (non approvata)",
+ "nome": "Punteggi definitivi, approvati il 2 gennaio 2027",
  "voci": [
   {"voce": "Giornata d'Aula", "quota": ["presenti", "validi"], "periodo": "giorno", "fasce": [[90, 3], [70, 2], [50, 1], ["zero", -3], [0, 0]]},
   {"voce": "Voto finale su una legge", "fatto": "voto_finale", "punti": 1, "tetto": 4, "periodo": "giorno", "gruppo_tetto": "voti"},
@@ -10,6 +10,7 @@
   {"voce": "Nomina a relatore", "fatto": "relatore_nomina", "punti": 3},
   {"voce": "Relatore di atto approvato", "fatto": "relatore_approvato", "punti": 5},
   {"voce": "Interrogazione o mozione", "fatto": "atti_ispettivi", "punti": 2, "tetto": 2, "periodo": "giorno"},
-  {"voce": "Intervento in Aula", "fatto": "giorno_intervento_aula", "punti": 2, "tetto": 2, "periodo": "giorno"}
+  {"voce": "Intervento in Aula", "fatto": "giorno_intervento_aula", "punti": 2, "tetto": 2, "periodo": "giorno"},
+  {"voce": "Cambio di gruppo", "fatto": "cambio_gruppo", "punti": -5}
  ]
 }

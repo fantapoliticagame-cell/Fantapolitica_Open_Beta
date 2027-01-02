@@ -45,9 +45,9 @@ def _periodo(giorno: str, tipo: str) -> str:
     return {"giorno": giorno, "mese": giorno[:7], "totale": ""}[tipo]
 
 
-def punteggi(righe: list[dict], tabella: dict) -> dict[str, collections.Counter]:
-    """{id: {voce: punti}} sull'intero periodo."""
-    out: dict[str, collections.Counter] = {r["id"]: collections.Counter() for r in righe}
+def dettaglio(righe: list[dict], tabella: dict) -> list[dict]:
+    """Punti voce per voce: [{id, voce, data, punti}]. Per le fasce la data è l'inizio del periodo."""
+    out: list[dict] = []
     camera = {r["id"]: r["camera"] for r in righe}
     usati: collections.Counter = collections.Counter()
     ordinate = sorted(righe, key=lambda r: r["data"])
@@ -58,8 +58,7 @@ def punteggi(righe: list[dict], tabella: dict) -> dict[str, collections.Counter]
             for r in ordinate:
                 if r["camera"] in camere:
                     somme[r["id"], _periodo(r["data"], tipo)].update({k: r["fatti"].get(k, 0) for k in v["quota"]})
-            for (pid, _), fatti in somme.items():
-                out[pid][v["voce"]] += _fascia(v, fatti, camera[pid])
+            out += [{"id": pid, "voce": v["voce"], "data": d, "punti": _fascia(v, f, camera[pid])} for (pid, d), f in somme.items()]
             continue
         for r in ordinate:
             if r["camera"] not in camere:
@@ -70,7 +69,15 @@ def punteggi(righe: list[dict], tabella: dict) -> dict[str, collections.Counter]
                 chiave = (r["id"], v.get("gruppo_tetto", v["voce"]), _periodo(r["data"], tipo))
                 p = min(p, max(0, tetto - usati[chiave]))
                 usati[chiave] += p
-            out[r["id"]][v["voce"]] += p
+            out.append({"id": r["id"], "voce": v["voce"], "data": r["data"], "punti": p})
+    return out
+
+
+def punteggi(righe: list[dict], tabella: dict) -> dict[str, collections.Counter]:
+    """{id: {voce: punti}} sull'intero periodo."""
+    out: dict[str, collections.Counter] = {r["id"]: collections.Counter() for r in righe}
+    for d in dettaglio(righe, tabella):
+        out[d["id"]][d["voce"]] += d["punti"]
     return out
 
 
