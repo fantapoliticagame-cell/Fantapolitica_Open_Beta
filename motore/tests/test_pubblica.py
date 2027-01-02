@@ -94,3 +94,26 @@ def test_group_change_ignores_renewed_membership():
                 {"s": u + "2", "g": "A", "da": "2022-10-18"}, {"s": u + "2", "g": "A", "da": "2026-12-03"}, {"s": u + "3", "g": "A", "da": "2026-12-29"}]
     cambi = S.cambi_gruppo(adesioni, date(2026, 12, 1), date(2026, 12, 31))
     assert [(c["id"], c["data"], c["titolo"]) for c in cambi] == [("sen-1", "2026-12-03", "Da Alfa a Beta")]
+
+
+def test_weekly_categories_add_up_and_include_empty_weeks():
+    atti = [{"id": "sen-1", "data": "2026-12-15", "fatto": "atti_ispettivi", "titolo": "Interrogazione", "url": "u"},
+            {"id": "sen-1", "data": "2026-12-16", "fatto": "cambio_gruppo", "titolo": "Da A a B", "url": "u"}]
+    indice, schede = componi([giorno("2026-12-01")], atti)
+    uno = schede["sen-1"]
+    assert indice["settimane"] == ["2026-11-30", "2026-12-07", "2026-12-14", "2026-12-21", "2026-12-28"]
+    assert list(uno["categorie"]) == ["Votazioni", "Leggi", "Interrogazioni", "Interventi", "Gruppo"]
+    assert uno["categorie"]["Votazioni"] == [6, 0, 0, 0, 0] and uno["categorie"]["Interrogazioni"][2] == 2 and uno["categorie"]["Gruppo"][2] == -5
+    assert [sum(x) for x in zip(*uno["categorie"].values())] == uno["settimane"]
+
+
+async def test_speeches_of_presiding_senators_do_not_count(monkeypatch):
+    u = "http://dati.senato.it/senatore/"
+
+    async def finta(query):
+        if "osr:presidente ?s" in query:
+            return [{"s": u + "1"}]
+        return [{"s": u + n, "d": "2026-12-02", "n": "3", "u": "http://x/1"} for n in "12"] if "osr:interviene" in query else []
+    monkeypatch.setattr(S, "_q", finta)
+    atti = await S.atti_periodo(date(2026, 12, 1), date(2026, 12, 31))
+    assert [(x["id"], x["fatto"]) for x in atti] == [("sen-2", "giorno_intervento_aula")]

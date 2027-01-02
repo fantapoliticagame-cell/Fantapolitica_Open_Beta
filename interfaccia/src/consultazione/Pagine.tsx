@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { colorePunti, dataBreve, dataLunga, dataPiena, punti, senzaAccenti, useDeputati, useIndice, useScheda, type Evento, type Senatore } from "./dati";
+import { colorePunti, dataBreve, dataLunga, dataPiena, media, punti, senzaAccenti, spostaGiorni, useDeputati, useIndice, useScheda, type Evento, type Indice, type Scheda, type Senatore } from "./dati";
 import { Attesa, Titolo, Tondo } from "./Struttura";
 
 const RIGA = "flex items-center gap-3 px-3 py-2.5 hover:bg-paper-toned";
@@ -142,14 +142,47 @@ export function Classifica() {
 
 const NOTE: Record<string, string> = { favorevole: "voto a favore", contrario: "voto contrario", astenuto: "astensione" };
 
+function Settimane({ s, d }: { s: Scheda; d: Indice }) {
+  const settimane = s.settimane ?? [];
+  const ultima = Math.max(0, d.ultima_seduta ? d.settimane.findLastIndex((w) => w <= d.ultima_seduta!) : d.settimane.length - 1);
+  const [n, setN] = useState(ultima);
+  const max = Math.max(1, ...settimane.map(Math.abs));
+  const inizio = d.settimane[n], fine = spostaGiorni(inizio, 6);
+  const righe = Object.entries(s.categorie).filter(([c, p]) => c !== "Gruppo" || p[n] !== 0);
+  const delSenato = (c: string) => media(d.categorie[c][n] / d.senatori.length);
+  return (
+    <section>
+      <h2 className="mb-2 font-serif text-xl font-black">Settimana per settimana</h2>
+      <div className="flex items-end gap-1">
+        {settimane.map((p, i) => (
+          <button key={d.settimane[i]} type="button" onClick={() => setN(i)} aria-pressed={i === n} aria-label={`Settimana dal ${dataBreve(d.settimane[i])}: ${p} punti`}
+            className={cn("flex min-h-[92px] min-w-0 flex-1 flex-col items-center justify-end gap-1 rounded-[4px]", i === n && "bg-paper-toned")}>
+            <span className={cn("num text-[11px]", i === n && "font-bold")}>{p}</span>
+            <span className={cn("w-full rounded-t-[3px]", p < 0 ? "bg-coral" : "bg-ink", i !== n && "opacity-40")} style={{ height: Math.max(2, (Math.abs(p) / max) * 64) }} />
+          </button>
+        ))}
+      </div>
+      <div className="mt-3" aria-live="polite">
+        <h3 className="font-sans text-[15px] font-bold">Dal {dataBreve(inizio)} al {dataBreve(fine)}</h3>
+        <table className="mt-1 w-full text-[15px]">
+          <thead><tr className="text-right text-[12px] text-muted-ink"><th scope="col" className="text-left font-normal">Punti, media settimanale</th><th scope="col" className="w-16 font-normal">Senatore</th><th scope="col" className="w-16 font-normal">Senato</th></tr></thead>
+          <tbody className="divide-y divide-rule border-t border-rule">
+            {righe.map(([c, p]) => <tr key={c}><th scope="row" className="py-1.5 text-left font-normal">{c}</th><td className="num text-right">{media(p[n])}</td><td className="num text-right text-muted-ink">{delSenato(c)}</td></tr>)}
+            <tr className="font-bold"><th scope="row" className="py-1.5 text-left">Punteggio medio</th><td className="num text-right">{media(settimane[n])}</td><td className="num text-right text-muted-ink">{media(Object.values(d.categorie).reduce((t, x) => t + x[n], 0) / d.senatori.length)}</td></tr>
+          </tbody>
+        </table>
+        <p className="mt-1 text-[13px] text-muted-ink">Punti della settimana divisi per 7 giorni.{spostaGiorni(fine, 7) > d.al && " Valori provvisori: i dati possono ancora cambiare."}</p>
+      </div>
+    </section>
+  );
+}
+
 export function SchedaSenatore() {
   const { id = "" } = useParams();
   const { data: s, isError } = useScheda(id);
   const { data: d } = useIndice();
   const [tutti, setTutti] = useState(false);
   if (!s || !d) return <Attesa errore={isError} />;
-  const settimane = s.settimane ?? [];
-  const max = Math.max(1, ...settimane.map(Math.abs));
   const giorni = [...new Set(s.dettaglio.map((x) => x.data))];
   const visibili = tutti ? giorni : giorni.slice(0, 6);
   return (
@@ -178,18 +211,7 @@ export function SchedaSenatore() {
               </ul>
               {(s.voci["Giornata d'Aula"] ?? 0) < 0 && <p className="mt-2 text-[13px] text-muted-ink">Il Senato pubblica le assenze, non il motivo: possono dipendere anche da salute o famiglia.</p>}
             </section>
-            <section>
-              <h2 className="mb-2 font-serif text-xl font-black">Settimana per settimana</h2>
-              <div className="flex items-end gap-1" role="img" aria-label={`Punti per settimana: ${settimane.map((n, i) => `${dataBreve(d.settimane[i])} ${n}`).join(", ")}`}>
-                {settimane.map((n, i) => (
-                  <div key={d.settimane[i]} className="flex flex-1 flex-col items-center gap-1">
-                    <span className="num text-[11px]">{n}</span>
-                    <span className={cn("w-full rounded-t-[3px]", n < 0 ? "bg-coral" : "bg-ink")} style={{ height: Math.max(2, (Math.abs(n) / max) * 64) }} />
-                  </div>
-                ))}
-              </div>
-              <p className="mt-1 flex justify-between text-[12px] text-muted-ink"><span>{dataBreve(d.settimane[0])}</span><span>{dataBreve(d.settimane[d.settimane.length - 1])}</span></p>
-            </section>
+            <Settimane s={s} d={d} />
             <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-cobalt">Scheda nei dati del Senato <ExternalLink className="h-4 w-4" /></a>
           </div>
           <section className="min-w-0">
@@ -279,7 +301,7 @@ const TABELLA: [string, string, string][] = [
   ["Nomina a relatore", "+3", "Una volta per atto"],
   ["Atto di cui è relatore approvato in Aula", "+5", ""],
   ["Interrogazione o mozione presentata", "+2", "Solo il primo firmatario, una al giorno"],
-  ["Giorno con almeno un intervento in Aula", "+2", "Conta il giorno, non il numero di interventi"],
+  ["Giorno con almeno un intervento in Aula", "+2", "Conta il giorno, non il numero di interventi. Non vale per chi presiede l'Aula"],
   ["Cambio di gruppo", "−5", "Dalla data ufficiale di adesione al nuovo gruppo"],
 ];
 
@@ -297,7 +319,8 @@ export function Punteggi() {
       </ul>
       <div className="mt-6 max-w-prose space-y-3 text-[15px] leading-relaxed">
         <p><b>Da dove arrivano i dati.</b> Dal portale dei dati aperti del Senato. Nelle schede ogni atto rimanda alla sua pagina ufficiale; le presenze sono contate da noi sulle votazioni del giorno.</p>
-        <p><b>Che cosa manca.</b> I punti dei deputati e quelli dei ministri. Il Senato pubblica le assenze ma non il motivo, quindi qui pesano tutte allo stesso modo, missioni escluse. Gli interventi fatti presiedendo l'Aula non dovrebbero dare punti, ma per ora sono contati come gli altri. I punti possono essere corretti nei 7 giorni successivi.</p>
+        <p><b>Le medie settimanali.</b> Nella scheda di ogni senatore i punti della settimana, da lunedì a domenica, sono divisi per 7 e raccolti in cinque categorie: Votazioni, Leggi, Interrogazioni, Interventi e Gruppo. Gruppo compare solo nella settimana di un cambio. Le categorie dicono di che attività si tratta, non se è stata fatta bene.</p>
+        <p><b>Che cosa manca.</b> I punti dei deputati e quelli dei ministri. Il Senato pubblica le assenze ma non il motivo, quindi qui pesano tutte allo stesso modo, missioni escluse. I dati del Senato non dicono se chi parla sta presiedendo: per questo gli interventi di presidente e vicepresidenti non danno punti, nemmeno quando parlano da senatori. I punti possono essere corretti nei 7 giorni successivi.</p>
       </div>
     </>
   );
